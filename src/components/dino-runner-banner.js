@@ -475,7 +475,7 @@ export function DinoRunnerBanner({
         </span>
         <span
           ref={scoreRef}
-          className="ruler-mono text-[11px] font-semibold tracking-wider text-[var(--fg)]"
+          className="ruler-mono text-[11px] font-semibold tracking-wider text-[var(--accent)]"
         >
           00000
         </span>

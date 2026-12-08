@@ -81,7 +81,7 @@ export function BackgroundBackdrop() {
   }
 
   const darkOpacity = bg.opacity ?? 0.65;
-  const lightOpacity = bg.lightOpacity ?? bg.opacity ?? 0.72;
+  const lightOpacity = bg.lightOpacity ?? bg.opacity ?? 0.9;
   const markFailed = (themeKey) => () =>
     setFailedThemes((prev) =>
       prev[themeKey] ? prev : { ...prev, [themeKey]: true }

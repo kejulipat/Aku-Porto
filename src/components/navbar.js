@@ -193,7 +193,7 @@ export function Navbar() {
   return (
     <>
       <header className="pointer-events-none sticky top-0 z-40 w-full md:px-14 lg:px-16">
-        <div className="pointer-events-auto mx-auto flex h-14 w-full max-w-[var(--layout-max-width)] items-center justify-between border-x border-b border-[var(--border)] bg-[var(--bg)]/88 px-5 backdrop-blur-md sm:px-8">
+        <div className="navbar-shadow pointer-events-auto mx-auto flex h-14 w-full max-w-[var(--layout-max-width)] items-center justify-between border-x border-b border-[var(--border)] bg-[var(--bg)]/88 px-5 backdrop-blur-md sm:px-8">
           <a
             href="#home"
             onClick={() => handleLinkClick("home")}
@@ -232,7 +232,7 @@ export function Navbar() {
                       aria-current={isActive ? "location" : undefined}
                       className={`relative rounded-md px-2.5 py-1.5 text-sm transition-colors ${
                         isActive
-                          ? "text-[var(--fg)]"
+                          ? "font-medium text-[var(--accent)]"
                           : "text-[var(--fg-muted)] hover:bg-[var(--surface-hover)]/70 hover:text-[var(--fg)]"
                       }`}
                     >
@@ -245,7 +245,7 @@ export function Navbar() {
                             animate={{ opacity: 1, scale: 1 }}
                             exit={{ opacity: 0, scale: 0.94 }}
                             aria-hidden="true"
-                            className="pointer-events-none absolute inset-0 rounded-md bg-[var(--fg)]/[0.08] dark:bg-[var(--fg)]/[0.12]"
+                            className="pointer-events-none absolute inset-0 rounded-md border border-[var(--accent-border)] bg-[var(--accent-soft)]"
                           />
                         ) : null}
                       </AnimatePresence>
@@ -261,7 +261,7 @@ export function Navbar() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="GitHub profile"
-              className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-[var(--border)] bg-[var(--surface)] text-[var(--fg-muted)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--fg)]"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-[var(--border)] bg-[var(--surface)] text-[var(--fg-muted)] transition-colors hover:border-[var(--accent-border)] hover:text-[var(--accent)]"
             >
               <GitHubIcon className="h-4 w-4" />
             </a>
@@ -270,7 +270,7 @@ export function Navbar() {
               type="button"
               onClick={toggleTheme}
               aria-label="Toggle color theme"
-              className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-md border border-[var(--border)] bg-[var(--surface)] text-[var(--fg-muted)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--fg)]"
+              className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-md border border-[var(--border)] bg-[var(--surface)] text-[var(--fg-muted)] transition-colors hover:border-[var(--accent-border)] hover:text-[var(--accent)]"
             >
               <Sun className="hidden h-4 w-4 dark:block" />
               <Moon className="block h-4 w-4 dark:hidden" />
@@ -297,7 +297,7 @@ export function Navbar() {
                   aria-current={isActive ? "location" : undefined}
                   className={`relative flex flex-col items-center justify-center gap-1 rounded-lg py-2.5 text-[11px] font-medium transition-colors ${
                     isActive
-                      ? "text-[var(--fg)]"
+                      ? "text-[var(--accent)]"
                       : "text-[var(--fg-muted)] hover:text-[var(--fg)]"
                   }`}
                 >
@@ -306,7 +306,7 @@ export function Navbar() {
                       layoutId="navbar-mobile-highlight"
                       transition={pillTransition}
                       aria-hidden="true"
-                      className="pointer-events-none absolute inset-x-1 inset-y-1 rounded-lg bg-[var(--fg)]/[0.08] dark:bg-[var(--fg)]/[0.12]"
+                      className="pointer-events-none absolute inset-x-1 inset-y-1 rounded-lg border border-[var(--accent-border)] bg-[var(--accent-soft)]"
                     />
                   ) : null}
                   <Icon className="relative z-10 h-4 w-4" />

@@ -20,7 +20,7 @@ export function ExperienceSection() {
             return (
               <Reveal key={`${item.role}-${item.period}`} delay={idx * 0.06}>
                 <div className="relative pl-10">
-                  <span className="absolute left-0 top-0.5 flex h-8 w-8 items-center justify-center rounded-full border border-[var(--border-strong)] bg-[var(--surface)] text-[var(--fg-muted)]">
+                  <span className="absolute left-0 top-0.5 flex h-8 w-8 items-center justify-center rounded-full border border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent)]">
                     <Icon className="h-3.5 w-3.5" />
                   </span>
 
@@ -34,7 +34,7 @@ export function ExperienceSection() {
                           {item.organization}
                         </p>
                       </div>
-                      <span className="rounded border border-[var(--border)] bg-[var(--surface-muted)] px-2 py-0.5 font-mono text-[11px] text-[var(--fg-muted)]">
+                      <span className="rounded border border-[var(--accent-border)] bg-[var(--accent-soft)] px-2 py-0.5 font-mono text-[11px] text-[var(--accent)]">
                         {item.period}
                       </span>
                     </div>

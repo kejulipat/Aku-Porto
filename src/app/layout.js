@@ -45,7 +45,7 @@ export default function RootLayout({ children }) {
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
-      <body className="min-h-full flex flex-col bg-transparent text-[var(--fg)] selection:bg-[var(--fg)] selection:text-[var(--bg)]">
+      <body className="min-h-full flex flex-col bg-transparent text-[var(--fg)] selection:bg-[var(--accent)] selection:text-[var(--accent-fg)]">
         <ThemeProvider>
           <BackgroundBackdrop />
           <RulerScrollbar />

@@ -134,7 +134,7 @@ export function GitHubContributionGraph({
       <div className="mb-4 grid grid-cols-3 divide-x divide-[var(--border)] rounded-lg border border-[var(--border)] bg-[var(--surface)]">
         <div className="px-3.5 py-2.5 sm:px-4">
           <div className="flex items-center gap-1.5 text-[11px] text-[var(--fg-subtle)]">
-            <GitCommitHorizontal className="h-3.5 w-3.5" />
+            <GitCommitHorizontal className="h-3.5 w-3.5 text-[var(--accent)]" />
             <span>Last 12 Months</span>
           </div>
           <p className="mt-1 font-mono text-base font-semibold text-[var(--fg)] sm:text-lg">
@@ -144,7 +144,7 @@ export function GitHubContributionGraph({
 
         <div className="px-3.5 py-2.5 sm:px-4">
           <div className="flex items-center gap-1.5 text-[11px] text-[var(--fg-subtle)]">
-            <CalendarDays className="h-3.5 w-3.5" />
+            <CalendarDays className="h-3.5 w-3.5 text-[var(--accent)]" />
             <span>Active Days</span>
           </div>
           <p className="mt-1 font-mono text-base font-semibold text-[var(--fg)] sm:text-lg">
@@ -154,7 +154,7 @@ export function GitHubContributionGraph({
 
         <div className="px-3.5 py-2.5 sm:px-4">
           <div className="flex items-center gap-1.5 text-[11px] text-[var(--fg-subtle)]">
-            <Flame className="h-3.5 w-3.5" />
+            <Flame className="h-3.5 w-3.5 text-[var(--accent)]" />
             <span>Longest / Now</span>
           </div>
           <p className="mt-1 font-mono text-base font-semibold text-[var(--fg)] sm:text-lg">

@@ -18,7 +18,7 @@ export function HeroSection({ highScore = 0 }) {
         <div className="absolute inset-0 bg-gradient-to-b from-transparent to-[var(--bg)]/80" />
         {showRunner ? <DinoRunnerBanner highScore={highScore} /> : null}
         <div className="relative z-10 flex h-full items-start justify-end px-5 pt-4 sm:px-8">
-          <span className="hidden font-mono text-[11px] text-[var(--fg-subtle)] sm:inline">
+          <span className="hidden font-mono text-[11px] text-[var(--accent)]/85 sm:inline">
             ~/portfolio/home
           </span>
         </div>
@@ -62,7 +62,7 @@ export function HeroSection({ highScore = 0 }) {
           {/* Compact metadata row */}
           <div className="mt-6 grid grid-cols-1 divide-y divide-[var(--border)] rounded-lg border border-[var(--border)] bg-[var(--surface)] sm:grid-cols-3 sm:divide-x sm:divide-y-0">
             <div className="flex items-center gap-2.5 px-3.5 py-2.5 text-xs text-[var(--fg-muted)]">
-              <MapPin className="h-3.5 w-3.5 shrink-0 text-[var(--fg-subtle)]" />
+              <MapPin className="h-3.5 w-3.5 shrink-0 text-[var(--accent)]" />
               <span className="truncate">{portfolioData.location}</span>
             </div>
 
@@ -72,7 +72,7 @@ export function HeroSection({ highScore = 0 }) {
               rel="noopener noreferrer"
               className="flex items-center gap-2.5 px-3.5 py-2.5 text-xs text-[var(--fg-muted)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--fg)]"
             >
-              <GitHubIcon className="h-3.5 w-3.5 shrink-0 text-[var(--fg-subtle)]" />
+              <GitHubIcon className="h-3.5 w-3.5 shrink-0 text-[var(--accent)]" />
               <span className="truncate font-mono">
                 github.com/{portfolioData.githubUsername}
               </span>
@@ -82,7 +82,7 @@ export function HeroSection({ highScore = 0 }) {
               email={portfolioData.email}
               className="flex cursor-pointer items-center gap-2.5 px-3.5 py-2.5 text-left text-xs text-[var(--fg-muted)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--fg)]"
             >
-              <Mail className="h-3.5 w-3.5 shrink-0 text-[var(--fg-subtle)]" />
+              <Mail className="h-3.5 w-3.5 shrink-0 text-[var(--accent)]" />
               <span className="truncate">{portfolioData.email}</span>
               <Copy className="ml-auto h-3 w-3 shrink-0 text-[var(--fg-subtle)]" />
             </CopyEmailButton>
@@ -92,7 +92,7 @@ export function HeroSection({ highScore = 0 }) {
           <div className="mt-5 flex flex-wrap items-center gap-2.5">
             <a
               href="#projects"
-              className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--accent)] px-4 py-2 text-sm font-medium text-[var(--accent-fg)] transition-opacity hover:opacity-90"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--accent)] px-4 py-2 text-sm font-medium text-[var(--accent-fg)] transition-colors hover:bg-[var(--accent-hover)]"
             >
               View Projects
               <ArrowUpRight className="h-4 w-4" />
@@ -101,14 +101,14 @@ export function HeroSection({ highScore = 0 }) {
               href={`https://github.com/${portfolioData.githubUsername}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-4 py-2 text-sm font-medium text-[var(--fg)] transition-colors hover:border-[var(--border-strong)] hover:bg-[var(--surface-hover)]"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-4 py-2 text-sm font-medium text-[var(--fg)] transition-colors hover:border-[var(--accent-border)] hover:bg-[var(--surface-hover)]"
             >
               <GitHubIcon className="h-4 w-4" />
               GitHub Profile
             </a>
             <CopyEmailButton
               email={portfolioData.email}
-              className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-4 py-2 text-sm font-medium text-[var(--fg-muted)] transition-colors hover:border-[var(--border-strong)] hover:bg-[var(--surface-hover)] hover:text-[var(--fg)]"
+              className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-4 py-2 text-sm font-medium text-[var(--fg-muted)] transition-colors hover:border-[var(--accent-border)] hover:bg-[var(--surface-hover)] hover:text-[var(--accent)]"
             />
           </div>
         </Reveal>

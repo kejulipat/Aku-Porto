@@ -39,14 +39,14 @@ export function ContactFooter() {
               <div className="flex flex-wrap items-center gap-2">
                 <a
                   href={`mailto:${portfolioData.email}`}
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--accent)] px-3.5 py-2 text-xs font-medium text-[var(--accent-fg)] transition-opacity hover:opacity-90 sm:text-sm"
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--accent)] px-3.5 py-2 text-xs font-medium text-[var(--accent-fg)] transition-colors hover:bg-[var(--accent-hover)] sm:text-sm"
                 >
                   <Mail className="h-4 w-4" />
                   Send Email
                 </a>
                 <CopyEmailButton
                   email={portfolioData.email}
-                  className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-[var(--border)] bg-[var(--surface-muted)] px-3.5 py-2 text-xs font-medium text-[var(--fg)] transition-colors hover:border-[var(--border-strong)] hover:bg-[var(--surface-hover)] sm:text-sm"
+                  className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-[var(--border)] bg-[var(--surface-muted)] px-3.5 py-2 text-xs font-medium text-[var(--fg)] transition-colors hover:border-[var(--accent-border)] hover:bg-[var(--surface-hover)] sm:text-sm"
                 />
               </div>
             </div>
@@ -61,13 +61,13 @@ export function ContactFooter() {
                     href={social.href}
                     target={isExternal ? "_blank" : undefined}
                     rel={isExternal ? "noopener noreferrer" : undefined}
-                    className="group flex items-center justify-between rounded-md border border-[var(--border)] bg-[var(--bg)] px-3 py-2 text-xs transition-colors hover:border-[var(--border-strong)] hover:bg-[var(--surface-hover)]"
+                    className="group flex items-center justify-between rounded-md border border-[var(--border)] bg-[var(--bg)] px-3 py-2 text-xs transition-colors hover:border-[var(--accent-border)] hover:bg-[var(--surface-hover)]"
                   >
                     <span className="flex items-center gap-2 text-[var(--fg)]">
-                      <Icon className="h-3.5 w-3.5 text-[var(--fg-muted)]" />
+                      <Icon className="h-3.5 w-3.5 text-[var(--accent)]" />
                       <span className="font-medium">{social.label}</span>
                     </span>
-                    <span className="flex items-center gap-1 font-mono text-[11px] text-[var(--fg-subtle)] group-hover:text-[var(--fg-muted)]">
+                    <span className="flex items-center gap-1 font-mono text-[11px] text-[var(--fg-subtle)] group-hover:text-[var(--accent)]">
                       {social.handle}
                       <ArrowUpRight className="h-3 w-3" />
                     </span>

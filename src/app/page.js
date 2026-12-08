@@ -22,7 +22,7 @@ export default async function Home() {
     <div className="relative z-0 min-h-screen text-[var(--fg)] md:px-14 lg:px-16">
       <Navbar />
 
-      <main className="mx-auto w-full max-w-[var(--layout-max-width)] border-x border-[var(--border)] bg-[var(--bg)]/92 backdrop-blur-md shadow-[0_0_60px_rgba(0,0,0,0.08)] dark:shadow-[0_0_80px_rgba(0,0,0,0.55)]">
+      <main className="layout-shadow mx-auto w-full max-w-[var(--layout-max-width)] border-x border-[var(--border)] bg-[var(--bg)]/92 backdrop-blur-md">
         <HeroSection highScore={githubContrib.total} />
 
         <HatchDivider />
@@ -47,9 +47,9 @@ export default async function Home() {
                 {portfolioData.highlights.map((item) => (
                   <div
                     key={item.label}
-                    className="rounded-lg border border-[var(--border)] bg-[var(--surface)] p-3.5"
+                    className="rounded-lg border border-[var(--border)] bg-[var(--surface)] p-3.5 transition-colors hover:border-[var(--accent-border)]"
                   >
-                    <span className="font-mono text-[11px] uppercase tracking-wider text-[var(--fg-subtle)]">
+                    <span className="font-mono text-[11px] uppercase tracking-wider text-[var(--accent)]">
                       {item.label}
                     </span>
                     <p className="mt-1 text-sm font-semibold text-[var(--fg)]">
@@ -78,7 +78,7 @@ export default async function Home() {
                 href={`https://github.com/${portfolioData.githubUsername}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 font-mono text-xs text-[var(--fg-muted)] transition-colors hover:text-[var(--fg)]"
+                className="inline-flex items-center gap-1 font-mono text-xs text-[var(--fg-muted)] transition-colors hover:text-[var(--accent)]"
               >
                 @{portfolioData.githubUsername}
                 <ArrowUpRight className="h-3.5 w-3.5" />

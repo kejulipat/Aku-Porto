@@ -16,7 +16,7 @@ export function ProjectsSection() {
             href={`https://github.com/${portfolioData.githubUsername}?tab=repositories`}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 font-mono text-xs text-[var(--fg-muted)] transition-colors hover:text-[var(--fg)]"
+            className="inline-flex items-center gap-1 font-mono text-xs text-[var(--fg-muted)] transition-colors hover:text-[var(--accent)]"
           >
             All Repos
             <ArrowUpRight className="h-3.5 w-3.5" />
@@ -30,7 +30,7 @@ export function ProjectsSection() {
             <article className="group px-5 py-5 transition-colors hover:bg-[var(--surface-hover)]/60 sm:px-8 sm:py-6">
               <div className="flex flex-wrap items-start justify-between gap-2">
                 <div className="flex items-center gap-2.5">
-                  <span className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-[var(--border)] bg-[var(--surface)] text-[var(--fg-muted)] transition-colors group-hover:border-[var(--border-strong)] group-hover:text-[var(--fg)]">
+                  <span className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent)] transition-colors">
                     <FolderGit2 className="h-4 w-4" />
                   </span>
                   <div>
@@ -49,7 +49,7 @@ export function ProjectsSection() {
                       href={project.repoUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 rounded-md border border-[var(--border)] bg-[var(--surface)] px-2.5 py-1 font-mono text-xs text-[var(--fg-muted)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--fg)]"
+                      className="inline-flex items-center gap-1 rounded-md border border-[var(--border)] bg-[var(--surface)] px-2.5 py-1 font-mono text-xs text-[var(--fg-muted)] transition-colors hover:border-[var(--accent-border)] hover:text-[var(--accent)]"
                     >
                       <GitHubIcon className="h-3.5 w-3.5" />
                       Code
@@ -61,7 +61,7 @@ export function ProjectsSection() {
                       href={project.liveUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 rounded-md bg-[var(--accent)] px-2.5 py-1 font-mono text-xs font-medium text-[var(--accent-fg)] transition-opacity hover:opacity-90"
+                      className="inline-flex items-center gap-1 rounded-md bg-[var(--accent)] px-2.5 py-1 font-mono text-xs font-medium text-[var(--accent-fg)] transition-colors hover:bg-[var(--accent-hover)]"
                     >
                       Live Demo
                       <ArrowUpRight className="h-3.5 w-3.5" />
@@ -78,7 +78,7 @@ export function ProjectsSection() {
                 {project.tags.map((tag) => (
                   <span
                     key={tag}
-                    className="rounded border border-[var(--border)] bg-[var(--surface)] px-2 py-0.5 font-mono text-[11px] text-[var(--fg-muted)]"
+                    className="rounded border border-[var(--border)] bg-[var(--surface)] px-2 py-0.5 font-mono text-[11px] text-[var(--fg-muted)] transition-colors group-hover:border-[var(--accent-border)]"
                   >
                     {tag}
                   </span>

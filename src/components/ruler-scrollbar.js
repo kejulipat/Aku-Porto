@@ -116,13 +116,13 @@ export default function RulerScrollbar({ className = "" }) {
       if (nearestMajor !== activeMajorRef.current) {
         const prevEl = labelRefs.current[activeMajorRef.current];
         if (prevEl) {
-          prevEl.classList.remove("text-[var(--fg)]", "font-bold");
+          prevEl.classList.remove("text-[var(--accent)]", "font-bold");
           prevEl.classList.add("text-[var(--fg-subtle)]");
         }
         const nextEl = labelRefs.current[nearestMajor];
         if (nextEl) {
           nextEl.classList.remove("text-[var(--fg-subtle)]");
-          nextEl.classList.add("text-[var(--fg)]", "font-bold");
+          nextEl.classList.add("text-[var(--accent)]", "font-bold");
         }
         activeMajorRef.current = nearestMajor;
       }
@@ -148,7 +148,7 @@ export default function RulerScrollbar({ className = "" }) {
     const initialEl = labelRefs.current[activeMajorRef.current];
     if (initialEl) {
       initialEl.classList.remove("text-[var(--fg-subtle)]");
-      initialEl.classList.add("text-[var(--fg)]", "font-bold");
+      initialEl.classList.add("text-[var(--accent)]", "font-bold");
     }
     syncScrollDom(false);
     hideRuler();
@@ -256,7 +256,7 @@ export default function RulerScrollbar({ className = "" }) {
           <div
             ref={viewportBoxRef}
             aria-hidden="true"
-            className="pointer-events-none absolute left-0 right-0 bg-[var(--fg)]/10"
+            className="pointer-events-none absolute left-0 right-0 bg-[var(--accent)]/12"
             style={{ top: "0%", height: "15%" }}
           />
 
@@ -295,7 +295,7 @@ export default function RulerScrollbar({ className = "" }) {
           <div
             ref={indicatorRef}
             aria-hidden="true"
-            className="pointer-events-none absolute left-0 right-0 h-0.75 w-full bg-[var(--fg)] shadow-xs"
+            className="pointer-events-none absolute left-0 right-0 h-0.75 w-full bg-[var(--accent)] shadow-xs"
             style={{ top: "calc(0% - 1.5px)" }}
           />
         </div>

@@ -12,10 +12,10 @@ export function SectionHeader({ index, title, subtitle, action }) {
     <div className="flex flex-wrap items-end justify-between gap-3 border-b border-[var(--border)] px-5 py-4 sm:px-8">
       <div>
         <div className="flex items-center gap-2">
-          <span className="font-mono text-xs text-[var(--fg-subtle)]">
+          <span className="font-mono text-xs font-medium text-[var(--accent)]">
             {index}
           </span>
-          <span className="h-px w-4 bg-[var(--border-strong)]" />
+          <span className="h-px w-4 bg-[var(--accent)]/55" />
           <h2 className="text-lg font-semibold tracking-tight text-[var(--fg)] sm:text-xl">
             {title}
           </h2>
