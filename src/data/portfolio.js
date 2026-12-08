@@ -7,7 +7,10 @@ export const portfolioData = {
   background: {
     enabled: true,
     src: "/bg-backdrop.webp",
+    darkSrc: "/bg-backdrop.webp",
+    lightSrc: "/bg-backdrop-light.webp",
     opacity: 0.65,
+    lightOpacity: 0.72,
     blur: false,
   },
   heroRunner: {

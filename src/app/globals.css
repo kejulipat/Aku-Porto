@@ -6,20 +6,20 @@
   /* Ubah lebar maksimal layout tengah di sini (misal: 1024px, 1120px, 1200px, 1280px) */
   --layout-max-width: 1120px;
 
-  --bg: #fafafa;
-  --surface: #ffffff;
-  --surface-muted: #f4f4f5;
-  --surface-hover: #f0f0f2;
-  --border: #e4e4e7;
-  --border-strong: #d4d4d8;
-  --fg: #111113;
-  --fg-muted: #52525b;
-  --fg-subtle: #71717a;
-  --accent: #18181b;
-  --accent-fg: #fafafa;
+  --bg: #eceef3;
+  --surface: #f4f5f9;
+  --surface-muted: #e5e8f0;
+  --surface-hover: #dde1ec;
+  --border: #d5d9e4;
+  --border-strong: #c0c6d6;
+  --fg: #181a24;
+  --fg-muted: #4b5063;
+  --fg-subtle: #6b7188;
+  --accent: #1f2333;
+  --accent-fg: #f4f5f9;
 
   /* GitHub contribution levels (light) */
-  --contrib-0: #ebedf0;
+  --contrib-0: #dfe3ec;
   --contrib-1: #9be9a8;
   --contrib-2: #40c463;
   --contrib-3: #30a14e;
@@ -120,4 +120,47 @@ html.ruler-dragging {
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
+}
+
+@property --bg-reveal-radius {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: -20%;
+}
+
+@keyframes bg-fade-out-center {
+  0% {
+    --bg-reveal-radius: -20%;
+    opacity: 1;
+  }
+  78% {
+    opacity: 0.92;
+  }
+  100% {
+    --bg-reveal-radius: 150%;
+    opacity: 0;
+  }
+}
+
+.bg-switch-fade-center {
+  --bg-reveal-radius: -20%;
+  -webkit-mask-image: radial-gradient(
+    circle at 50% 50%,
+    transparent calc(var(--bg-reveal-radius) - 20%),
+    black calc(var(--bg-reveal-radius) + 20%)
+  );
+  mask-image: radial-gradient(
+    circle at 50% 50%,
+    transparent calc(var(--bg-reveal-radius) - 20%),
+    black calc(var(--bg-reveal-radius) + 20%)
+  );
+  animation: bg-fade-out-center 680ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: opacity, mask-image;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bg-switch-fade-center {
+    animation: none;
+    opacity: 0;
+  }
 }
