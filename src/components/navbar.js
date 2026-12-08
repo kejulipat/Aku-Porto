@@ -36,6 +36,7 @@ const desktopLinks = [
   { id: "github", label: "GitHub", href: "#github" },
   { id: "projects", label: "Projects", href: "#projects" },
   { id: "experience", label: "Experience", href: "#experience" },
+  { id: "contact", label: "Contact", href: "#contact" },
 ];
 
 const mobileLinks = [
@@ -69,6 +70,8 @@ const MOBILE_SECTION_MAP = {
 export function Navbar() {
   const { toggleTheme } = useTheme();
   const [activeSection, setActiveSection] = useState("home");
+  const [expandedId, setExpandedId] = useState(null);
+  const [isAllExpanded, setIsAllExpanded] = useState(false);
   const prefersReducedMotion = useReducedMotion();
   const clickLockRef = useRef(null);
   const lockTimerRef = useRef(0);
@@ -186,8 +189,11 @@ export function Navbar() {
     ? { duration: 0 }
     : { type: "spring", stiffness: 380, damping: 32, mass: 0.8 };
 
+  const barTransition = prefersReducedMotion
+    ? { duration: 0 }
+    : { type: "spring", stiffness: 260, damping: 32, mass: 0.9 };
+
   const desktopActiveId = DESKTOP_SECTION_MAP[activeSection] ?? "home";
-  const isContactActive = desktopActiveId === "contact";
   const mobileActiveId = MOBILE_SECTION_MAP[activeSection] ?? "home";
 
   return (
@@ -197,7 +203,7 @@ export function Navbar() {
           <a
             href="#home"
             onClick={() => handleLinkClick("home")}
-            className="flex items-center gap-2 font-mono text-sm font-semibold tracking-tight text-[var(--fg)] transition-opacity hover:opacity-80"
+            className="flex shrink-0 items-center gap-2 font-mono text-sm font-semibold tracking-tight text-[var(--fg)] transition-opacity hover:opacity-80"
           >
             <span className="inline-flex h-6 w-6 items-center justify-center overflow-hidden rounded border border-[var(--border-strong)] bg-[var(--surface)] text-xs">
               {portfolioData.avatar ? (
@@ -217,67 +223,104 @@ export function Navbar() {
           </a>
 
           <div className="flex items-center gap-1 sm:gap-2">
-            <LayoutGroup id="navbar-desktop">
+            <div className="hidden items-center md:flex">
+              <button
+                type="button"
+                onClick={() => {
+                  setExpandedId(null);
+                  setIsAllExpanded((prev) => !prev);
+                }}
+                aria-expanded={isAllExpanded}
+                aria-label={
+                  isAllExpanded
+                    ? "Collapse navigation items"
+                    : "Expand all navigation items"
+                }
+                title={isAllExpanded ? "Collapse navigation" : "Show all sections"}
+                className="inline-flex h-8 shrink-0 cursor-pointer items-center justify-center rounded-md pl-1.5 pr-0.5 text-[var(--fg-muted)] transition-colors hover:text-[var(--accent)]"
+              >
+                <motion.svg
+                  initial={false}
+                  animate={{ rotate: isAllExpanded ? 180 : 0 }}
+                  transition={barTransition}
+                  viewBox="0 0 10 10"
+                  aria-hidden="true"
+                  className="h-2.5 w-2.5"
+                >
+                  <polygon
+                    points="1.8,5 7.4,1.8 7.4,8.2"
+                    fill="currentColor"
+                    stroke="currentColor"
+                    strokeWidth="1"
+                    strokeLinejoin="round"
+                  />
+                </motion.svg>
+              </button>
+
               <nav
                 aria-label="Primary navigation"
-                className="hidden items-center gap-1 md:flex"
+                onMouseLeave={() => setExpandedId(null)}
+                onBlur={(e) => {
+                  if (!e.currentTarget.contains(e.relatedTarget)) {
+                    setExpandedId(null);
+                  }
+                }}
+                className="flex items-center"
               >
-                {desktopLinks.map((item) => {
-                  const isActive = desktopActiveId === item.id;
-                  return (
-                    <a
-                      key={item.href}
-                      href={item.href}
-                      onClick={() => handleLinkClick(item.id)}
-                      aria-current={isActive ? "location" : undefined}
-                      className={`relative inline-flex h-8 items-center rounded-md px-2.5 text-sm transition-colors ${
-                        isActive
-                          ? "font-medium text-[var(--accent-fg)]"
-                          : "text-[var(--fg-muted)] hover:bg-[var(--surface-hover)]/70 hover:text-[var(--fg)]"
-                      }`}
+              {desktopLinks.map((item) => {
+                const isActive = desktopActiveId === item.id;
+                const isHovered = expandedId === item.id;
+                const isExpanded = isAllExpanded || isActive || isHovered;
+                const pillClasses = isActive
+                  ? "bg-[var(--accent-solid)] text-[var(--accent-fg)] [box-shadow:var(--nav-pill-active-inset)]"
+                  : isHovered
+                    ? "bg-[var(--surface-hover)] text-[var(--fg)] [box-shadow:var(--nav-pill-inset)]"
+                    : isExpanded
+                      ? "bg-[var(--surface-muted)] text-[var(--fg-muted)] [box-shadow:var(--nav-pill-inset)]"
+                      : "bg-[var(--border-strong)] text-transparent [box-shadow:var(--nav-pill-inset)]";
+
+                return (
+                  <a
+                    key={item.href}
+                    href={item.href}
+                    onClick={() => handleLinkClick(item.id)}
+                    onMouseEnter={() => setExpandedId(item.id)}
+                    onFocus={() => setExpandedId(item.id)}
+                    aria-label={item.label}
+                    aria-current={isActive ? "location" : undefined}
+                    className="group inline-flex items-center px-1 py-1 focus:outline-none"
+                  >
+                    <motion.span
+                      initial={false}
+                      animate={{ width: isExpanded ? "auto" : 12 }}
+                      transition={barTransition}
+                      className={`inline-flex h-8 items-center justify-center overflow-hidden rounded-md transition-colors duration-300 ease-out group-focus-visible:ring-2 group-focus-visible:ring-[var(--accent)] group-focus-visible:ring-offset-2 group-focus-visible:ring-offset-[var(--bg)] ${pillClasses}`}
                     >
-                      {isActive ? (
-                        <motion.span
-                          layoutId="navbar-desktop-highlight"
-                          transition={pillTransition}
-                          aria-hidden="true"
-                          className="pointer-events-none absolute inset-0 rounded-md bg-[var(--accent-solid)]"
-                        />
-                      ) : null}
-                      <span className="relative z-10">{item.label}</span>
-                    </a>
-                  );
-                })}
+                      <motion.span
+                        initial={false}
+                        animate={{ opacity: isExpanded ? 1 : 0 }}
+                        transition={
+                          prefersReducedMotion
+                            ? { duration: 0 }
+                            : isExpanded
+                              ? { duration: 0.24, delay: 0.06, ease: [0.25, 1, 0.5, 1] }
+                              : { duration: 0.14, ease: "easeOut" }
+                        }
+                        className="whitespace-nowrap px-2.5 text-sm font-medium lg:px-3.5"
+                      >
+                        {item.label}
+                      </motion.span>
+                    </motion.span>
+                  </a>
+                );
+              })}
               </nav>
+            </div>
 
-              <span
-                aria-hidden="true"
-                className="mx-1 hidden h-4 w-px bg-[var(--border)] md:block"
-              />
-
-              <a
-                href="#contact"
-                onClick={() => handleLinkClick("contact")}
-                aria-label="Contact"
-                title="Contact"
-                aria-current={isContactActive ? "location" : undefined}
-                className={`relative inline-flex h-8 w-8 items-center justify-center rounded-md border transition-colors ${
-                  isContactActive
-                    ? "border-transparent bg-transparent text-[var(--accent-fg)] max-md:border-[var(--accent-solid)] max-md:bg-[var(--accent-solid)]"
-                    : "border-[var(--border)] bg-[var(--surface)] text-[var(--fg-muted)] hover:border-[var(--accent-border)] hover:text-[var(--accent)]"
-                }`}
-              >
-                {isContactActive ? (
-                  <motion.span
-                    layoutId="navbar-desktop-highlight"
-                    transition={pillTransition}
-                    aria-hidden="true"
-                    className="pointer-events-none absolute -inset-px hidden rounded-md bg-[var(--accent-solid)] md:block"
-                  />
-                ) : null}
-                <Mail className="relative z-10 h-4 w-4" />
-              </a>
-            </LayoutGroup>
+            <span
+              aria-hidden="true"
+              className="mx-1 hidden h-4 w-px bg-[var(--border)] md:block"
+            />
 
             <a
               href={`https://github.com/${portfolioData.githubUsername}`}
