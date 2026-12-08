@@ -17,6 +17,7 @@ import {
   Sun,
 } from "lucide-react";
 import { GitHubIcon } from "@/components/brand-icons";
+import { NavbarAudioVisualizer } from "@/components/navbar-audio-visualizer";
 import { useTheme } from "@/components/theme-provider";
 import { portfolioData } from "@/data/portfolio";
 
@@ -199,30 +200,44 @@ export function Navbar() {
   return (
     <>
       <header className="sticky top-0 z-40 w-full border-b border-[var(--border)] bg-[var(--bg)]/92 backdrop-blur-md">
-        <div className="flex h-14 w-full items-center justify-between px-5 sm:px-8">
-          <a
-            href="#home"
-            onClick={() => handleLinkClick("home")}
-            className="flex shrink-0 items-center gap-2 font-mono text-sm font-semibold tracking-tight text-[var(--fg)] transition-opacity hover:opacity-80"
-          >
-            <span className="inline-flex h-6 w-6 items-center justify-center overflow-hidden rounded border border-[var(--border-strong)] bg-[var(--surface)] text-xs">
-              {portfolioData.avatar ? (
-                <Image
-                  src={portfolioData.avatar}
-                  alt={portfolioData.name}
-                  width={24}
-                  height={24}
-                  unoptimized
-                  className="h-full w-full object-cover"
-                />
-              ) : (
-                portfolioData.initials
-              )}
-            </span>
-            <span>{portfolioData.handle}</span>
-          </a>
+        <div className="flex h-14 w-full items-center justify-between gap-2 px-5 sm:px-8">
+          <div className="flex min-w-0 items-center gap-2.5 sm:gap-3">
+            <a
+              href="#home"
+              onClick={() => handleLinkClick("home")}
+              className="flex shrink-0 items-center gap-2 font-mono text-sm font-semibold tracking-tight text-[var(--fg)] transition-opacity hover:opacity-80"
+            >
+              <span className="inline-flex h-6 w-6 items-center justify-center overflow-hidden rounded border border-[var(--border-strong)] bg-[var(--surface)] text-xs">
+                {portfolioData.avatar ? (
+                  <Image
+                    src={portfolioData.avatar}
+                    alt={portfolioData.name}
+                    width={24}
+                    height={24}
+                    unoptimized
+                    className="h-full w-full object-cover"
+                  />
+                ) : (
+                  portfolioData.initials
+                )}
+              </span>
+              <span>{portfolioData.handle}</span>
+            </a>
 
-          <div className="flex items-center gap-1 sm:gap-2">
+            {portfolioData.music?.enabled && portfolioData.music?.src ? (
+              <>
+                <span
+                  aria-hidden="true"
+                  className={`h-6 w-px shrink-0 bg-[var(--border-strong)] ${
+                    isAllExpanded ? "block md:hidden lg:block" : "block"
+                  }`}
+                />
+                <NavbarAudioVisualizer isCompact={isAllExpanded} />
+              </>
+            ) : null}
+          </div>
+
+          <div className="flex shrink-0 items-center gap-1 sm:gap-2">
             <div className="hidden items-center md:flex">
               <button
                 type="button"

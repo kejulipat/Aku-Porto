@@ -20,6 +20,12 @@ export const portfolioData = {
     jumpHeight: 54, // Tinggi lompatan T-Rex (px)
     showClouds: true, // Tampilkan awan pixel melayang
   },
+  music: {
+    enabled: true,
+    title: "Doomsday",
+    artist: "MF DOOM",
+    src: "/audio/doomsday.mp3",
+  },
   role: "Information Systems Student · Full-Stack Web Developer",
   tagline:
     "Building clean, fast web applications and interactive spatial tools with Next.js, Tailwind CSS, and modern JavaScript.",
