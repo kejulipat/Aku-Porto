@@ -13,14 +13,17 @@ import { Reveal } from "@/components/reveal";
 import { HatchDivider, SectionHeader } from "@/components/section-divider";
 import { TechStackSection } from "@/components/tech-stack-section";
 import { portfolioData } from "@/data/portfolio";
+import { getGitHubContributions } from "@/lib/github";
 
-export default function Home() {
+export default async function Home() {
+  const githubContrib = await getGitHubContributions(portfolioData.githubUsername);
+
   return (
     <div className="relative z-0 min-h-screen text-[var(--fg)] md:px-14 lg:px-16">
       <Navbar />
 
       <main className="mx-auto w-full max-w-[var(--layout-max-width)] border-x border-[var(--border)] bg-[var(--bg)]/92 backdrop-blur-md shadow-[0_0_60px_rgba(0,0,0,0.08)] dark:shadow-[0_0_80px_rgba(0,0,0,0.55)]">
-        <HeroSection />
+        <HeroSection highScore={githubContrib.total} />
 
         <HatchDivider />
 

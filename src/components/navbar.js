@@ -1,6 +1,13 @@
 "use client";
 
 import Image from "next/image";
+import { useEffect, useRef, useState } from "react";
+import {
+  AnimatePresence,
+  LayoutGroup,
+  motion,
+  useReducedMotion,
+} from "motion/react";
 import {
   FolderGit2,
   GitCommitHorizontal,
@@ -14,24 +21,174 @@ import { GitHubIcon } from "@/components/brand-icons";
 import { useTheme } from "@/components/theme-provider";
 import { portfolioData } from "@/data/portfolio";
 
+const ALL_SECTION_IDS = [
+  "home",
+  "about",
+  "github",
+  "projects",
+  "experience",
+  "stack",
+  "contact",
+];
+
 const desktopLinks = [
-  { label: "About", href: "#about" },
-  { label: "GitHub", href: "#github" },
-  { label: "Projects", href: "#projects" },
-  { label: "Experience", href: "#experience" },
-  { label: "Contact", href: "#contact" },
+  { id: "about", label: "About", href: "#about" },
+  { id: "github", label: "GitHub", href: "#github" },
+  { id: "projects", label: "Projects", href: "#projects" },
+  { id: "experience", label: "Experience", href: "#experience" },
+  { id: "contact", label: "Contact", href: "#contact" },
 ];
 
 const mobileLinks = [
-  { label: "Home", href: "#home", icon: Home },
-  { label: "GitHub", href: "#github", icon: GitCommitHorizontal },
-  { label: "Projects", href: "#projects", icon: FolderGit2 },
-  { label: "Stack", href: "#stack", icon: Layers },
-  { label: "Contact", href: "#contact", icon: Mail },
+  { id: "home", label: "Home", href: "#home", icon: Home },
+  { id: "github", label: "GitHub", href: "#github", icon: GitCommitHorizontal },
+  { id: "projects", label: "Projects", href: "#projects", icon: FolderGit2 },
+  { id: "stack", label: "Stack", href: "#stack", icon: Layers },
+  { id: "contact", label: "Contact", href: "#contact", icon: Mail },
 ];
+
+const DESKTOP_SECTION_MAP = {
+  home: null,
+  about: "about",
+  github: "github",
+  projects: "projects",
+  experience: "experience",
+  stack: "experience",
+  contact: "contact",
+};
+
+const MOBILE_SECTION_MAP = {
+  home: "home",
+  about: "home",
+  github: "github",
+  projects: "projects",
+  experience: "projects",
+  stack: "stack",
+  contact: "contact",
+};
 
 export function Navbar() {
   const { toggleTheme } = useTheme();
+  const [activeSection, setActiveSection] = useState("home");
+  const prefersReducedMotion = useReducedMotion();
+  const clickLockRef = useRef(null);
+  const lockTimerRef = useRef(0);
+  const syncActiveSectionRef = useRef(() => {});
+
+  useEffect(() => {
+    const getCurrentSection = () => {
+      if (window.scrollY <= 40) {
+        return "home";
+      }
+
+      const scrollHeight = Math.max(
+        document.documentElement.scrollHeight,
+        document.body.scrollHeight
+      );
+      if (window.scrollY + window.innerHeight >= scrollHeight - 24) {
+        return "contact";
+      }
+
+      const triggerLine = Math.max(
+        110,
+        Math.min(window.innerHeight * 0.28, 200)
+      );
+
+      let current = "home";
+      for (const id of ALL_SECTION_IDS) {
+        const el = document.getElementById(id);
+        if (!el) continue;
+        if (el.getBoundingClientRect().top <= triggerLine) {
+          current = id;
+        }
+      }
+
+      return current;
+    };
+
+    const syncActiveSection = () => {
+      if (
+        clickLockRef.current &&
+        performance.now() < clickLockRef.current.expiresAt
+      ) {
+        return;
+      }
+      clickLockRef.current = null;
+      setActiveSection(getCurrentSection());
+    };
+
+    syncActiveSectionRef.current = syncActiveSection;
+
+    const clearClickLock = () => {
+      clickLockRef.current = null;
+      if (lockTimerRef.current) {
+        window.clearTimeout(lockTimerRef.current);
+        lockTimerRef.current = 0;
+      }
+    };
+
+    let rafId = 0;
+    const scheduleSync = () => {
+      if (rafId) return;
+      rafId = window.requestAnimationFrame(() => {
+        rafId = 0;
+        syncActiveSection();
+      });
+    };
+
+    syncActiveSection();
+
+    window.addEventListener("scroll", scheduleSync, { passive: true });
+    window.addEventListener("resize", scheduleSync, { passive: true });
+    window.addEventListener("hashchange", syncActiveSection);
+    window.addEventListener("wheel", clearClickLock, { passive: true });
+    window.addEventListener("touchstart", clearClickLock, { passive: true });
+
+    let resizeObserver = null;
+    if (typeof ResizeObserver !== "undefined") {
+      resizeObserver = new ResizeObserver(scheduleSync);
+      resizeObserver.observe(document.body);
+    }
+
+    return () => {
+      window.removeEventListener("scroll", scheduleSync);
+      window.removeEventListener("resize", scheduleSync);
+      window.removeEventListener("hashchange", syncActiveSection);
+      window.removeEventListener("wheel", clearClickLock);
+      window.removeEventListener("touchstart", clearClickLock);
+      if (resizeObserver) resizeObserver.disconnect();
+      if (rafId) {
+        window.cancelAnimationFrame(rafId);
+      }
+      if (lockTimerRef.current) {
+        window.clearTimeout(lockTimerRef.current);
+        lockTimerRef.current = 0;
+      }
+    };
+  }, []);
+
+  const handleLinkClick = (id) => {
+    setActiveSection(id);
+    if (lockTimerRef.current) {
+      window.clearTimeout(lockTimerRef.current);
+    }
+    clickLockRef.current = {
+      id,
+      expiresAt: performance.now() + 750,
+    };
+    lockTimerRef.current = window.setTimeout(() => {
+      clickLockRef.current = null;
+      lockTimerRef.current = 0;
+      syncActiveSectionRef.current();
+    }, 780);
+  };
+
+  const pillTransition = prefersReducedMotion
+    ? { duration: 0 }
+    : { type: "spring", stiffness: 380, damping: 32, mass: 0.8 };
+
+  const desktopActiveId = DESKTOP_SECTION_MAP[activeSection] ?? null;
+  const mobileActiveId = MOBILE_SECTION_MAP[activeSection] ?? "home";
 
   return (
     <>
@@ -39,6 +196,7 @@ export function Navbar() {
         <div className="pointer-events-auto mx-auto flex h-14 w-full max-w-[var(--layout-max-width)] items-center justify-between border-x border-b border-[var(--border)] bg-[var(--bg)]/88 px-5 backdrop-blur-md sm:px-8">
           <a
             href="#home"
+            onClick={() => handleLinkClick("home")}
             className="flex items-center gap-2 font-mono text-sm font-semibold tracking-tight text-[var(--fg)] transition-opacity hover:opacity-80"
           >
             <span className="inline-flex h-6 w-6 items-center justify-center overflow-hidden rounded border border-[var(--border-strong)] bg-[var(--surface)] text-xs">
@@ -59,20 +217,44 @@ export function Navbar() {
           </a>
 
           <div className="flex items-center gap-1 sm:gap-2">
-            <nav
-              aria-label="Primary navigation"
-              className="hidden items-center gap-1 md:flex"
-            >
-              {desktopLinks.map((item) => (
-                <a
-                  key={item.href}
-                  href={item.href}
-                  className="rounded-md px-2.5 py-1.5 text-sm text-[var(--fg-muted)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--fg)]"
-                >
-                  {item.label}
-                </a>
-              ))}
-            </nav>
+            <LayoutGroup id="navbar-desktop">
+              <nav
+                aria-label="Primary navigation"
+                className="hidden items-center gap-1 md:flex"
+              >
+                {desktopLinks.map((item) => {
+                  const isActive = desktopActiveId === item.id;
+                  return (
+                    <a
+                      key={item.href}
+                      href={item.href}
+                      onClick={() => handleLinkClick(item.id)}
+                      aria-current={isActive ? "location" : undefined}
+                      className={`relative rounded-md px-2.5 py-1.5 text-sm transition-colors ${
+                        isActive
+                          ? "text-[var(--fg)]"
+                          : "text-[var(--fg-muted)] hover:bg-[var(--surface-hover)]/70 hover:text-[var(--fg)]"
+                      }`}
+                    >
+                      <AnimatePresence initial={false}>
+                        {isActive ? (
+                          <motion.span
+                            layoutId="navbar-desktop-highlight"
+                            transition={pillTransition}
+                            initial={{ opacity: 0, scale: 0.94 }}
+                            animate={{ opacity: 1, scale: 1 }}
+                            exit={{ opacity: 0, scale: 0.94 }}
+                            aria-hidden="true"
+                            className="pointer-events-none absolute inset-0 rounded-md bg-[var(--fg)]/[0.08] dark:bg-[var(--fg)]/[0.12]"
+                          />
+                        ) : null}
+                      </AnimatePresence>
+                      <span className="relative z-10">{item.label}</span>
+                    </a>
+                  );
+                })}
+              </nav>
+            </LayoutGroup>
 
             <a
               href={`https://github.com/${portfolioData.githubUsername}`}
@@ -98,26 +280,43 @@ export function Navbar() {
       </header>
 
       {/* Mobile bottom tab bar inspired by ridwaanhall.com */}
-      <nav
-        aria-label="Mobile bottom navigation"
-        className="fixed inset-x-0 bottom-0 z-50 border-t border-[var(--border)] bg-[var(--bg)]/90 backdrop-blur-md md:hidden"
-      >
-        <div className="mx-auto grid max-w-md grid-cols-5">
-          {mobileLinks.map((item) => {
-            const Icon = item.icon;
-            return (
-              <a
-                key={item.href}
-                href={item.href}
-                className="flex flex-col items-center justify-center gap-1 py-2.5 text-[11px] font-medium text-[var(--fg-muted)] transition-colors hover:text-[var(--fg)]"
-              >
-                <Icon className="h-4 w-4" />
-                <span>{item.label}</span>
-              </a>
-            );
-          })}
-        </div>
-      </nav>
+      <LayoutGroup id="navbar-mobile">
+        <nav
+          aria-label="Mobile bottom navigation"
+          className="fixed inset-x-0 bottom-0 z-50 border-t border-[var(--border)] bg-[var(--bg)]/90 backdrop-blur-md md:hidden"
+        >
+          <div className="mx-auto grid max-w-md grid-cols-5">
+            {mobileLinks.map((item) => {
+              const Icon = item.icon;
+              const isActive = mobileActiveId === item.id;
+              return (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  onClick={() => handleLinkClick(item.id)}
+                  aria-current={isActive ? "location" : undefined}
+                  className={`relative flex flex-col items-center justify-center gap-1 rounded-lg py-2.5 text-[11px] font-medium transition-colors ${
+                    isActive
+                      ? "text-[var(--fg)]"
+                      : "text-[var(--fg-muted)] hover:text-[var(--fg)]"
+                  }`}
+                >
+                  {isActive ? (
+                    <motion.span
+                      layoutId="navbar-mobile-highlight"
+                      transition={pillTransition}
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-x-1 inset-y-1 rounded-lg bg-[var(--fg)]/[0.08] dark:bg-[var(--fg)]/[0.12]"
+                    />
+                  ) : null}
+                  <Icon className="relative z-10 h-4 w-4" />
+                  <span className="relative z-10">{item.label}</span>
+                </a>
+              );
+            })}
+          </div>
+        </nav>
+      </LayoutGroup>
     </>
   );
 }

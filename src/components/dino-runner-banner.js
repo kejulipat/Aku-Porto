@@ -139,12 +139,14 @@ function readThemePalette() {
 }
 
 export function DinoRunnerBanner({
+  highScore = 0,
   speed = portfolioData.heroRunner?.speed ?? 220,
   obstacleGap = portfolioData.heroRunner?.obstacleGap ?? 300,
   jumpHeight = portfolioData.heroRunner?.jumpHeight ?? 54,
   showClouds = portfolioData.heroRunner?.showClouds ?? true,
 }) {
   const canvasRef = useRef(null);
+  const scoreRef = useRef(null);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -169,6 +171,11 @@ export function DinoRunnerBanner({
     let runTimer = 0;
     let runFrame = 0;
     let groundOffset = 0;
+    let jumpCount = 0;
+
+    if (scoreRef.current) {
+      scoreRef.current.textContent = "00000";
+    }
 
     const obstacles = [];
     const clouds = [];
@@ -339,6 +346,10 @@ export function DinoRunnerBanner({
           const distToFront = obs.x - dinoRight;
           if (distToFront <= triggerLead && obs.x + obs.w > dinoX + 8) {
             dinoVy = jumpVel;
+            jumpCount += 1;
+            if (scoreRef.current) {
+              scoreRef.current.textContent = String(jumpCount).padStart(5, "0");
+            }
             break;
           }
         }
@@ -442,11 +453,33 @@ export function DinoRunnerBanner({
     };
   }, [speed, obstacleGap, jumpHeight, showClouds]);
 
+  const formattedHighScore = String(
+    Math.max(0, Math.floor(highScore || 0))
+  ).padStart(5, "0");
+
   return (
-    <canvas
-      ref={canvasRef}
-      aria-hidden="true"
-      className="pointer-events-none absolute inset-0 h-full w-full"
-    />
+    <>
+      <canvas
+        ref={canvasRef}
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 h-full w-full [mask-image:linear-gradient(to_right,transparent,black_4%,black_96%,transparent)]"
+      />
+
+      <div
+        aria-label={`High score ${highScore} commits, current jump count`}
+        title="HI: GitHub Commits (12m) · Score: T-Rex Jumps"
+        className="pointer-events-auto absolute top-4 left-5 z-10 inline-flex items-center gap-2.5 rounded-md border border-[var(--border)] bg-[var(--surface)]/85 px-2.5 py-1 backdrop-blur-sm sm:left-8"
+      >
+        <span className="ruler-mono text-[11px] font-medium tracking-wider text-[var(--fg-subtle)]">
+          HI {formattedHighScore}
+        </span>
+        <span
+          ref={scoreRef}
+          className="ruler-mono text-[11px] font-semibold tracking-wider text-[var(--fg)]"
+        >
+          00000
+        </span>
+      </div>
+    </>
   );
 }
