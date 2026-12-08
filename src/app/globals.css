@@ -3,6 +3,7 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
+  color-scheme: light;
   /* Ubah lebar maksimal layout tengah di sini (misal: 1024px, 1120px, 1200px, 1280px) */
   --layout-max-width: 1120px;
 
@@ -43,6 +44,7 @@
 }
 
 .dark {
+  color-scheme: dark;
   --bg: #09090b;
   --surface: #0f0f12;
   --surface-muted: #141418;

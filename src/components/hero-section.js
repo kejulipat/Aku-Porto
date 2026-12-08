@@ -1,11 +1,11 @@
 "use client";
 
-import Image from "next/image";
 import { ArrowUpRight, Copy, Mail, MapPin } from "lucide-react";
 import { GitHubIcon } from "@/components/brand-icons";
 import { CopyEmailButton } from "@/components/copy-email-button";
 import { DinoRunnerBanner } from "@/components/dino-runner-banner";
 import { Reveal } from "@/components/reveal";
+import { ThemeAvatar } from "@/components/theme-avatar";
 import { portfolioData } from "@/data/portfolio";
 
 export function HeroSection({ highScore = 0 }) {
@@ -30,19 +30,7 @@ export function HeroSection({ highScore = 0 }) {
           <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex items-center gap-4">
               <div className="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-[var(--border-strong)] bg-[var(--surface)] font-mono text-xl font-bold tracking-tight text-[var(--fg)] shadow-xs sm:h-20 sm:w-20 sm:text-2xl">
-                {portfolioData.avatar ? (
-                  <Image
-                    src={portfolioData.avatar}
-                    alt={portfolioData.name}
-                    width={80}
-                    height={80}
-                    unoptimized
-                    priority
-                    className="h-full w-full object-cover"
-                  />
-                ) : (
-                  portfolioData.initials
-                )}
+                <ThemeAvatar size={80} priority />
               </div>
               <div>
                 <h1 className="text-2xl font-bold tracking-tight text-[var(--fg)] sm:text-3xl">

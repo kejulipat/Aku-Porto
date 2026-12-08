@@ -2,6 +2,7 @@ export const portfolioData = {
   name: "KejudiLipat",
   initials: "KL",
   avatar: "/avatar.webp",
+  avatarDark: "/avatar-dark.webp",
   handle: "kejulipat",
   githubUsername: "kejulipat",
   background: {

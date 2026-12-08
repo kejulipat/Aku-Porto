@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import {
   LayoutGroup,
@@ -18,6 +17,7 @@ import {
 } from "lucide-react";
 import { GitHubIcon } from "@/components/brand-icons";
 import { NavbarAudioVisualizer } from "@/components/navbar-audio-visualizer";
+import { ThemeAvatar } from "@/components/theme-avatar";
 import { useTheme } from "@/components/theme-provider";
 import { portfolioData } from "@/data/portfolio";
 
@@ -208,18 +208,7 @@ export function Navbar() {
               className="flex shrink-0 items-center gap-2 font-mono text-sm font-semibold tracking-tight text-[var(--fg)] transition-opacity hover:opacity-80"
             >
               <span className="inline-flex h-6 w-6 items-center justify-center overflow-hidden rounded border border-[var(--border-strong)] bg-[var(--surface)] text-xs">
-                {portfolioData.avatar ? (
-                  <Image
-                    src={portfolioData.avatar}
-                    alt={portfolioData.name}
-                    width={24}
-                    height={24}
-                    unoptimized
-                    className="h-full w-full object-cover"
-                  />
-                ) : (
-                  portfolioData.initials
-                )}
+                <ThemeAvatar size={24} />
               </span>
               <span>{portfolioData.handle}</span>
             </a>

@@ -24,12 +24,12 @@ const themeInitScript = `
 (function() {
   try {
     var saved = localStorage.getItem('theme');
-    if (saved === 'light') {
-      document.documentElement.classList.remove('dark');
-    } else if (saved === 'dark') {
-      document.documentElement.classList.add('dark');
+    if (saved === 'light' || saved === 'dark') {
+      document.documentElement.classList.toggle('dark', saved === 'dark');
     } else if (window.matchMedia('(prefers-color-scheme: light)').matches) {
       document.documentElement.classList.remove('dark');
+    } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+      document.documentElement.classList.add('dark');
     }
   } catch (e) {}
 })();
