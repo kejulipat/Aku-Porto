@@ -16,7 +16,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata = {
-  title: `${portfolioData.name} — Developer Portfolio`,
+  title: "Porto Keju",
   description: portfolioData.tagline,
 };
 
