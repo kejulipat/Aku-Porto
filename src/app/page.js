@@ -20,9 +20,10 @@ export default async function Home() {
 
   return (
     <div className="relative z-0 min-h-screen text-[var(--fg)] md:px-14 lg:px-16">
-      <Navbar />
+      <div className="layout-shadow mx-auto flex min-h-screen w-full max-w-[var(--layout-max-width)] flex-col border-x border-[var(--border)]">
+        <Navbar />
 
-      <main className="layout-shadow mx-auto w-full max-w-[var(--layout-max-width)] border-x border-[var(--border)] bg-[var(--bg)]/92 backdrop-blur-md">
+        <main className="flex-1 bg-[var(--bg)]/92 backdrop-blur-md">
         <HeroSection highScore={githubContrib.total} />
 
         <HatchDivider />
@@ -106,7 +107,8 @@ export default async function Home() {
         <HatchDivider />
 
         <ContactFooter />
-      </main>
+        </main>
+      </div>
     </div>
   );
 }

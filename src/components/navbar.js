@@ -3,7 +3,6 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import {
-  AnimatePresence,
   LayoutGroup,
   motion,
   useReducedMotion,
@@ -32,11 +31,11 @@ const ALL_SECTION_IDS = [
 ];
 
 const desktopLinks = [
+  { id: "home", label: "Home", href: "#home" },
   { id: "about", label: "About", href: "#about" },
   { id: "github", label: "GitHub", href: "#github" },
   { id: "projects", label: "Projects", href: "#projects" },
   { id: "experience", label: "Experience", href: "#experience" },
-  { id: "contact", label: "Contact", href: "#contact" },
 ];
 
 const mobileLinks = [
@@ -48,7 +47,7 @@ const mobileLinks = [
 ];
 
 const DESKTOP_SECTION_MAP = {
-  home: null,
+  home: "home",
   about: "about",
   github: "github",
   projects: "projects",
@@ -187,13 +186,14 @@ export function Navbar() {
     ? { duration: 0 }
     : { type: "spring", stiffness: 380, damping: 32, mass: 0.8 };
 
-  const desktopActiveId = DESKTOP_SECTION_MAP[activeSection] ?? null;
+  const desktopActiveId = DESKTOP_SECTION_MAP[activeSection] ?? "home";
+  const isContactActive = desktopActiveId === "contact";
   const mobileActiveId = MOBILE_SECTION_MAP[activeSection] ?? "home";
 
   return (
     <>
-      <header className="pointer-events-none sticky top-0 z-40 w-full md:px-14 lg:px-16">
-        <div className="navbar-shadow pointer-events-auto mx-auto flex h-14 w-full max-w-[var(--layout-max-width)] items-center justify-between border-x border-b border-[var(--border)] bg-[var(--bg)]/88 px-5 backdrop-blur-md sm:px-8">
+      <header className="sticky top-0 z-40 w-full border-b border-[var(--border)] bg-[var(--bg)]/92 backdrop-blur-md">
+        <div className="flex h-14 w-full items-center justify-between px-5 sm:px-8">
           <a
             href="#home"
             onClick={() => handleLinkClick("home")}
@@ -230,30 +230,53 @@ export function Navbar() {
                       href={item.href}
                       onClick={() => handleLinkClick(item.id)}
                       aria-current={isActive ? "location" : undefined}
-                      className={`relative rounded-md px-2.5 py-1.5 text-sm transition-colors ${
+                      className={`relative inline-flex h-8 items-center rounded-md px-2.5 text-sm transition-colors ${
                         isActive
-                          ? "font-medium text-[var(--accent)]"
+                          ? "font-medium text-[var(--accent-fg)]"
                           : "text-[var(--fg-muted)] hover:bg-[var(--surface-hover)]/70 hover:text-[var(--fg)]"
                       }`}
                     >
-                      <AnimatePresence initial={false}>
-                        {isActive ? (
-                          <motion.span
-                            layoutId="navbar-desktop-highlight"
-                            transition={pillTransition}
-                            initial={{ opacity: 0, scale: 0.94 }}
-                            animate={{ opacity: 1, scale: 1 }}
-                            exit={{ opacity: 0, scale: 0.94 }}
-                            aria-hidden="true"
-                            className="pointer-events-none absolute inset-0 rounded-md border border-[var(--accent-border)] bg-[var(--accent-soft)]"
-                          />
-                        ) : null}
-                      </AnimatePresence>
+                      {isActive ? (
+                        <motion.span
+                          layoutId="navbar-desktop-highlight"
+                          transition={pillTransition}
+                          aria-hidden="true"
+                          className="pointer-events-none absolute inset-0 rounded-md bg-[var(--accent-solid)]"
+                        />
+                      ) : null}
                       <span className="relative z-10">{item.label}</span>
                     </a>
                   );
                 })}
               </nav>
+
+              <span
+                aria-hidden="true"
+                className="mx-1 hidden h-4 w-px bg-[var(--border)] md:block"
+              />
+
+              <a
+                href="#contact"
+                onClick={() => handleLinkClick("contact")}
+                aria-label="Contact"
+                title="Contact"
+                aria-current={isContactActive ? "location" : undefined}
+                className={`relative inline-flex h-8 w-8 items-center justify-center rounded-md border transition-colors ${
+                  isContactActive
+                    ? "border-transparent bg-transparent text-[var(--accent-fg)] max-md:border-[var(--accent-solid)] max-md:bg-[var(--accent-solid)]"
+                    : "border-[var(--border)] bg-[var(--surface)] text-[var(--fg-muted)] hover:border-[var(--accent-border)] hover:text-[var(--accent)]"
+                }`}
+              >
+                {isContactActive ? (
+                  <motion.span
+                    layoutId="navbar-desktop-highlight"
+                    transition={pillTransition}
+                    aria-hidden="true"
+                    className="pointer-events-none absolute -inset-px hidden rounded-md bg-[var(--accent-solid)] md:block"
+                  />
+                ) : null}
+                <Mail className="relative z-10 h-4 w-4" />
+              </a>
             </LayoutGroup>
 
             <a
@@ -297,7 +320,7 @@ export function Navbar() {
                   aria-current={isActive ? "location" : undefined}
                   className={`relative flex flex-col items-center justify-center gap-1 rounded-lg py-2.5 text-[11px] font-medium transition-colors ${
                     isActive
-                      ? "text-[var(--accent)]"
+                      ? "text-[var(--accent-fg)]"
                       : "text-[var(--fg-muted)] hover:text-[var(--fg)]"
                   }`}
                 >
@@ -306,7 +329,7 @@ export function Navbar() {
                       layoutId="navbar-mobile-highlight"
                       transition={pillTransition}
                       aria-hidden="true"
-                      className="pointer-events-none absolute inset-x-1 inset-y-1 rounded-lg border border-[var(--accent-border)] bg-[var(--accent-soft)]"
+                      className="pointer-events-none absolute inset-x-1 inset-y-1 rounded-lg bg-[var(--accent-solid)]"
                     />
                   ) : null}
                   <Icon className="relative z-10 h-4 w-4" />

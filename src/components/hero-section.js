@@ -92,7 +92,7 @@ export function HeroSection({ highScore = 0 }) {
           <div className="mt-5 flex flex-wrap items-center gap-2.5">
             <a
               href="#projects"
-              className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--accent)] px-4 py-2 text-sm font-medium text-[var(--accent-fg)] transition-colors hover:bg-[var(--accent-hover)]"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--accent-solid)] px-4 py-2 text-sm font-medium text-[var(--accent-fg)] transition-colors hover:bg-[var(--accent-solid-hover)]"
             >
               View Projects
               <ArrowUpRight className="h-4 w-4" />

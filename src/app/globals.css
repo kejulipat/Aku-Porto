@@ -17,6 +17,8 @@
   --fg-subtle: #6b7188;
   --accent: #3b5f8f;
   --accent-hover: #304f79;
+  --accent-solid: #3b5f8f;
+  --accent-solid-hover: #304f79;
   --accent-fg: #f6f8fc;
   --accent-soft: rgba(59, 95, 143, 0.11);
   --accent-border: rgba(59, 95, 143, 0.28);
@@ -25,10 +27,6 @@
     0 0 0 1px rgba(24, 26, 36, 0.06),
     0 14px 36px -6px rgba(20, 28, 46, 0.24),
     0 0 64px 4px rgba(20, 28, 46, 0.18);
-  --navbar-shadow:
-    -18px 0 36px -12px rgba(20, 28, 46, 0.16),
-    18px 0 36px -12px rgba(20, 28, 46, 0.16),
-    0 6px 20px -8px rgba(20, 28, 46, 0.12);
 
   /* GitHub contribution levels (light) */
   --contrib-0: #dfe3ec;
@@ -50,7 +48,9 @@
   --fg-subtle: #71717a;
   --accent: #5e9b78;
   --accent-hover: #6dae88;
-  --accent-fg: #08120c;
+  --accent-solid: #326e50;
+  --accent-solid-hover: #3b7f5d;
+  --accent-fg: #f4faf7;
   --accent-soft: rgba(94, 155, 120, 0.14);
   --accent-border: rgba(94, 155, 120, 0.34);
 
@@ -58,10 +58,6 @@
     0 0 0 1px rgba(0, 0, 0, 0.55),
     0 18px 44px -6px rgba(0, 0, 0, 0.72),
     0 0 80px 8px rgba(0, 0, 0, 0.65);
-  --navbar-shadow:
-    -20px 0 42px -12px rgba(0, 0, 0, 0.55),
-    20px 0 42px -12px rgba(0, 0, 0, 0.55),
-    0 8px 24px -8px rgba(0, 0, 0, 0.45);
 
   /* GitHub contribution levels (dark) */
   --contrib-0: #16191d;
@@ -148,10 +144,6 @@ html.ruler-dragging {
 
 .layout-shadow {
   box-shadow: var(--layout-shadow);
-}
-
-.navbar-shadow {
-  box-shadow: var(--navbar-shadow);
 }
 
 @property --bg-reveal-radius {

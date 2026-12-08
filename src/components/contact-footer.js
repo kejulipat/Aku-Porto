@@ -39,7 +39,7 @@ export function ContactFooter() {
               <div className="flex flex-wrap items-center gap-2">
                 <a
                   href={`mailto:${portfolioData.email}`}
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--accent)] px-3.5 py-2 text-xs font-medium text-[var(--accent-fg)] transition-colors hover:bg-[var(--accent-hover)] sm:text-sm"
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--accent-solid)] px-3.5 py-2 text-xs font-medium text-[var(--accent-fg)] transition-colors hover:bg-[var(--accent-solid-hover)] sm:text-sm"
                 >
                   <Mail className="h-4 w-4" />
                   Send Email
