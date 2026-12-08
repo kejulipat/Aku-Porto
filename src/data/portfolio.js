@@ -10,6 +10,13 @@ export const portfolioData = {
     opacity: 0.65,
     blur: false,
   },
+  heroRunner: {
+    enabled: true,
+    speed: 220, // Kecepatan lari & rintangan (px/detik)
+    obstacleGap: 300, // Jarak rata-rata antar kaktus (px)
+    jumpHeight: 54, // Tinggi lompatan T-Rex (px)
+    showClouds: true, // Tampilkan awan pixel melayang
+  },
   role: "Information Systems Student · Full-Stack Web Developer",
   tagline:
     "Building clean, fast web applications and interactive spatial tools with Next.js, Tailwind CSS, and modern JavaScript.",

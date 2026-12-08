@@ -4,16 +4,24 @@ import Image from "next/image";
 import { ArrowUpRight, Copy, Mail, MapPin } from "lucide-react";
 import { GitHubIcon } from "@/components/brand-icons";
 import { CopyEmailButton } from "@/components/copy-email-button";
+import { DinoRunnerBanner } from "@/components/dino-runner-banner";
 import { Reveal } from "@/components/reveal";
 import { portfolioData } from "@/data/portfolio";
 
 export function HeroSection() {
+  const showRunner = portfolioData.heroRunner?.enabled !== false;
+
   return (
     <section id="home" data-section-label="Home" className="relative">
-      {/* Subtle architectural banner inspired by chanhdai.com */}
-      <div className="relative h-24 w-full border-b border-[var(--border)] bg-dot-grid sm:h-28">
+      {/* Subtle architectural banner with looping Chrome T-Rex runner */}
+      <div className="relative h-36 w-full overflow-hidden border-b border-[var(--border)] bg-dot-grid sm:h-40">
         <div className="absolute inset-0 bg-gradient-to-b from-transparent to-[var(--bg)]/80" />
-        <div className="relative flex h-full items-start justify-between px-5 pt-4 sm:px-8">
+        {showRunner ? (
+          <div className="pointer-events-none absolute inset-0 [mask-image:linear-gradient(to_right,transparent,black_4%,black_96%,transparent)]">
+            <DinoRunnerBanner />
+          </div>
+        ) : null}
+        <div className="relative z-10 flex h-full items-start justify-between px-5 pt-4 sm:px-8">
           <span className="inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--surface)]/90 px-2.5 py-1 font-mono text-[11px] text-[var(--fg-muted)] backdrop-blur-sm">
             <span className="relative flex h-2 w-2">
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
