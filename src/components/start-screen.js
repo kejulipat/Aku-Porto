@@ -2,44 +2,97 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useReducedMotion } from "motion/react";
+import {
+  START_SCREEN_ASCII_DARK,
+  START_SCREEN_ASCII_LIGHT,
+} from "@/data/start-screen-ascii";
 
 const EXIT_DURATION_MS = 1050;
 const REDUCED_EXIT_MS = 220;
-const FONT_CYCLE_MS = 300;
+const FONT_CYCLE_MS = 160;
 const RIPPLE_COOLDOWN_MS = 175;
 const RIPPLE_MIN_DISTANCE = 10;
 const MAX_TRAIL_RIPPLES = 14;
 
-const KINETIC_FONTS = [
+const BASE_WORD_CLASS =
+  "whitespace-nowrap text-2xl leading-none text-[var(--fg)] sm:text-4xl";
+
+const KINETIC_VARIANTS = [
   {
-    id: "sans",
+    text: "KEJULIPAT",
     fontFamily: "var(--font-geist-sans), sans-serif",
-    className: "font-semibold tracking-tight",
+    className: "font-extrabold tracking-tight",
   },
   {
-    id: "serif",
-    fontFamily: "var(--font-playfair), Georgia, serif",
-    className: "italic font-semibold tracking-tight text-[1.04em]",
+    text: "KEJULIPAT",
+    fontFamily: "var(--font-oswald), sans-serif",
+    className: "font-bold tracking-[0.06em] text-[1.06em]",
   },
   {
-    id: "mono",
-    fontFamily: "var(--font-geist-mono), monospace",
-    className: "font-medium tracking-normal text-[0.92em]",
+    text: "KEJULIPAT",
+    fontFamily: "var(--font-chakra), sans-serif",
+    className: "font-bold tracking-[0.08em] text-[0.98em]",
   },
   {
-    id: "pixel",
-    fontFamily: "var(--font-silkscreen), monospace",
-    className: "font-normal tracking-tight text-[0.78em]",
+    text: "ケジュリパット",
+    fontFamily:
+      '"Yu Gothic UI", "Hiragino Kaku Gothic ProN", "Meiryo", sans-serif',
+    className: "font-bold tracking-[0.06em] text-[0.86em]",
   },
   {
-    id: "display",
+    text: "KEJULIPAT",
     fontFamily: "var(--font-syne), sans-serif",
-    className: "font-bold tracking-tight text-[0.94em]",
+    className: "font-extrabold tracking-tight text-[0.92em]",
   },
   {
-    id: "script",
-    fontFamily: "var(--font-caveat), cursive",
-    className: "font-semibold tracking-normal text-[1.24em]",
+    text: "KEJULIPAT",
+    fontFamily: "var(--font-bebas), sans-serif",
+    className: "font-normal tracking-[0.12em] text-[1.16em]",
+  },
+  {
+    text: "KEJULIPAT",
+    fontFamily: "var(--font-geist-mono), monospace",
+    className: "font-bold tracking-[0.08em] text-[0.9em]",
+  },
+  {
+    text: "케줄리팟",
+    fontFamily: '"Malgun Gothic", "Apple SD Gothic Neo", sans-serif',
+    className: "font-extrabold tracking-[0.05em] text-[0.92em]",
+  },
+  {
+    text: "KEJULIPAT",
+    fontFamily: "var(--font-archivo-black), sans-serif",
+    className: "font-normal tracking-tight text-[0.94em]",
+  },
+  {
+    text: "KEJULIPAT",
+    fontFamily: "var(--font-orbitron), sans-serif",
+    className: "font-extrabold tracking-[0.06em] text-[0.84em]",
+  },
+  {
+    text: "KEJULIPAT",
+    fontFamily: "var(--font-silkscreen), monospace",
+    className: "font-normal tracking-tight text-[0.76em]",
+  },
+  {
+    text: "КЕЖУЛИПАТ",
+    fontFamily: 'var(--font-geist-sans), "Segoe UI", sans-serif',
+    className: "font-extrabold tracking-[0.04em] text-[0.92em]",
+  },
+  {
+    text: "KEJULIPAT",
+    fontFamily: "var(--font-space-grotesk), sans-serif",
+    className: "font-bold tracking-tight",
+  },
+  {
+    text: "KEJULIPAT",
+    fontFamily: "var(--font-bricolage), sans-serif",
+    className: "font-extrabold tracking-tight text-[1.02em]",
+  },
+  {
+    text: "ΚΕΤΖΟΥΛΙΠΑΤ",
+    fontFamily: 'var(--font-geist-sans), "Segoe UI", sans-serif',
+    className: "font-extrabold tracking-[0.03em] text-[0.84em]",
   },
 ];
 
@@ -66,18 +119,24 @@ function parseHexToRgb(hex, fallback) {
 
 /**
  * Minimalist click-to-enter start screen with a calm, velocity-scaled water ripple
- * trail, kinetic font cycling on "kejulipat", and an outward water-ripple fade-out.
+ * trail, zero-rerender multi-language kinetic font cycling on "KEJULIPAT",
+ * layout-isolated "is here" label, and an outward water-ripple fade-out.
  */
 export function StartScreen() {
   const [phase, setPhase] = useState("idle"); // "idle" | "exiting" | "done"
-  const [fontIndex, setFontIndex] = useState(0);
   const [rippleOrigin, setRippleOrigin] = useState(null);
   const prefersReducedMotion = useReducedMotion();
 
   const overlayRef = useRef(null);
   const canvasRef = useRef(null);
+  const wordRef = useRef(null);
+  const phaseRef = useRef(phase);
   const exitRafRef = useRef(0);
   const exitTimerRef = useRef(0);
+
+  useEffect(() => {
+    phaseRef.current = phase;
+  }, [phase]);
 
   // Lock page scroll while the start gate is active, and restore immediately on exit.
   useEffect(() => {
@@ -91,32 +150,42 @@ export function StartScreen() {
     };
   }, [phase]);
 
-  // Rapid kinetic font cycling (~300ms) on "kejulipat" while active.
+  // Direct DOM kinetic cycling (~135ms) with zero React re-renders.
   useEffect(() => {
     if (phase !== "idle" || prefersReducedMotion) return;
+
+    let index = 0;
     const interval = window.setInterval(() => {
-      setFontIndex((prev) => (prev + 1) % KINETIC_FONTS.length);
+      if (document.hidden) return;
+      const el = wordRef.current;
+      if (!el) return;
+
+      index = (index + 1) % KINETIC_VARIANTS.length;
+      const variant = KINETIC_VARIANTS[index];
+      el.textContent = variant.text;
+      el.style.fontFamily = variant.fontFamily;
+      el.className = `${BASE_WORD_CLASS} ${variant.className}`;
     }, FONT_CYCLE_MS);
+
     return () => window.clearInterval(interval);
   }, [phase, prefersReducedMotion]);
 
   // Mouse-following water ripple trail rendered onto a lightweight 2D canvas.
-  // Spawns are time-gated so faster mouse movement creates larger, calmer ripples
-  // rather than spawning more ripples.
+  // Keeps running smoothly across idle -> exiting so active ripples do not vanish mid-fade.
   useEffect(() => {
-    if (phase === "done" || prefersReducedMotion) return;
+    if (prefersReducedMotion || phaseRef.current === "done") return;
 
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    let dpr = Math.min(window.devicePixelRatio || 1, 2);
+    let dpr = Math.min(window.devicePixelRatio || 1, 1.5);
     let width = window.innerWidth;
     let height = window.innerHeight;
 
     const syncSize = () => {
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      dpr = Math.min(window.devicePixelRatio || 1, 1.5);
       width = window.innerWidth;
       height = window.innerHeight;
       canvas.width = Math.floor(width * dpr);
@@ -153,6 +222,11 @@ export function StartScreen() {
     let curY = height * 0.5;
 
     const drawFrame = (now) => {
+      if (document.hidden || phaseRef.current === "done") {
+        rafId = 0;
+        return;
+      }
+
       ctx.clearRect(0, 0, width, height);
 
       // Soft ambient sheen following the cursor on the water surface
@@ -222,13 +296,13 @@ export function StartScreen() {
     };
 
     const scheduleFrame = () => {
-      if (!rafId) {
+      if (!rafId && !document.hidden && phaseRef.current !== "done") {
         rafId = window.requestAnimationFrame(drawFrame);
       }
     };
 
     const handlePointerMove = (event) => {
-      if (event.pointerType === "touch" || phase !== "idle") return;
+      if (event.pointerType === "touch" || phaseRef.current !== "idle") return;
 
       const now = performance.now();
       pointerActive = true;
@@ -288,21 +362,35 @@ export function StartScreen() {
     };
 
     const handleResize = () => {
+      if (phaseRef.current === "done") return;
       syncSize();
       scheduleFrame();
     };
 
+    const handleVisibilityChange = () => {
+      if (document.hidden) {
+        if (rafId) {
+          window.cancelAnimationFrame(rafId);
+          rafId = 0;
+        }
+      } else if (ripples.length > 0 && phaseRef.current !== "done") {
+        scheduleFrame();
+      }
+    };
+
     window.addEventListener("pointermove", handlePointerMove, { passive: true });
     window.addEventListener("resize", handleResize, { passive: true });
+    document.addEventListener("visibilitychange", handleVisibilityChange);
 
     return () => {
       window.removeEventListener("pointermove", handlePointerMove);
       window.removeEventListener("resize", handleResize);
+      document.removeEventListener("visibilitychange", handleVisibilityChange);
       if (rafId) {
         window.cancelAnimationFrame(rafId);
       }
     };
-  }, [phase, prefersReducedMotion]);
+  }, [prefersReducedMotion]);
 
   // Cleanup exit animation frames/timers on unmount.
   useEffect(() => {
@@ -314,7 +402,7 @@ export function StartScreen() {
 
   const triggerExit = useCallback(
     (clientX, clientY) => {
-      if (phase !== "idle") return;
+      if (phaseRef.current !== "idle") return;
 
       const vw = window.innerWidth;
       const vh = window.innerHeight;
@@ -328,12 +416,14 @@ export function StartScreen() {
       const maxRadius =
         Math.hypot(Math.max(x, vw - x), Math.max(y, vh - y)) + 140;
 
+      phaseRef.current = "exiting";
       setRippleOrigin({ x, y, maxRadius });
       setPhase("exiting");
 
       const overlay = overlayRef.current;
       if (prefersReducedMotion || !overlay) {
         exitTimerRef.current = window.setTimeout(() => {
+          phaseRef.current = "done";
           setPhase("done");
         }, REDUCED_EXIT_MS);
         return;
@@ -360,13 +450,14 @@ export function StartScreen() {
           exitRafRef.current = window.requestAnimationFrame(step);
         } else {
           exitRafRef.current = 0;
+          phaseRef.current = "done";
           setPhase("done");
         }
       };
 
       exitRafRef.current = window.requestAnimationFrame(step);
     },
-    [phase, prefersReducedMotion]
+    [prefersReducedMotion]
   );
 
   const handleClick = (event) => {
@@ -385,9 +476,7 @@ export function StartScreen() {
   }
 
   const isExiting = phase === "exiting";
-  const activeFont = prefersReducedMotion
-    ? KINETIC_FONTS[0]
-    : KINETIC_FONTS[fontIndex];
+  const initialVariant = KINETIC_VARIANTS[0];
 
   return (
     <>
@@ -399,7 +488,7 @@ export function StartScreen() {
         tabIndex={0}
         onClick={handleClick}
         onKeyDown={handleKeyDown}
-        className={`fixed inset-0 z-[100] flex select-none items-center justify-center overflow-hidden bg-[var(--bg)]/94 backdrop-blur-xl outline-none ${
+        className={`fixed inset-0 z-[100] flex select-none items-center justify-center overflow-hidden bg-[var(--bg)]/98 dark:bg-[#040406]/99 backdrop-blur-md outline-none ${
           isExiting
             ? prefersReducedMotion
               ? "pointer-events-none opacity-0 transition-opacity duration-200"
@@ -407,29 +496,66 @@ export function StartScreen() {
             : "cursor-pointer"
         }`}
       >
+        {/* Full-bleed ASCII art backdrop */}
+        <div
+          aria-hidden="true"
+          style={{ contain: "strict" }}
+          className="pointer-events-none absolute inset-0 z-0 flex items-center justify-center overflow-hidden select-none"
+        >
+          <pre
+            style={{
+              fontSize: "max(1.15vw, 1.94vh)",
+              lineHeight: 1,
+            }}
+            className="block font-mono whitespace-pre text-[var(--fg)]/20 dark:hidden"
+          >
+            {START_SCREEN_ASCII_LIGHT}
+          </pre>
+          <pre
+            style={{
+              fontSize: "max(1.15vw, 1.66vh)",
+              lineHeight: 1,
+            }}
+            className="hidden font-mono whitespace-pre text-[var(--fg)]/11 dark:block"
+          >
+            {START_SCREEN_ASCII_DARK}
+          </pre>
+        </div>
+
+        {/* Soft center vignette to keep kinetic typography sharp over the ASCII art */}
+        <div
+          aria-hidden="true"
+          className="start-screen-vignette pointer-events-none absolute inset-0 z-[1]"
+        />
+
         {/* Lightweight 2D canvas for calm, velocity-scaled water ripple trail */}
         <canvas
           ref={canvasRef}
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0"
+          className="pointer-events-none absolute inset-0 z-[2]"
         />
 
-        {/* Stationary minimalist center typography: only "kejulipat" cycles fonts */}
-        <div className="relative z-10">
-          <p
-            className={`inline-flex items-baseline gap-[0.34em] px-6 text-center text-2xl leading-none text-[var(--fg)] transition-[opacity,filter,transform] duration-500 ease-out sm:text-4xl ${
-              isExiting ? "scale-[1.03] opacity-0 blur-[4px]" : "opacity-100"
-            }`}
+        {/* Physically isolated typography so font/script swaps never shift "is here" */}
+        <div
+          className={`relative z-10 flex flex-col items-center px-6 text-center transition-[opacity,filter,transform] duration-500 ease-out ${
+            isExiting ? "scale-[1.03] opacity-0 blur-[4px]" : "opacity-100"
+          }`}
+        >
+          <div
+            aria-live="off"
+            style={{ contain: "layout size style" }}
+            className="flex h-9 w-[min(90vw,24rem)] items-center justify-center overflow-hidden sm:h-12 sm:w-[min(90vw,32rem)]"
           >
             <span
-              style={{ fontFamily: activeFont.fontFamily }}
-              className={`inline-flex w-[5.5em] justify-end ${activeFont.className}`}
+              ref={wordRef}
+              style={{ fontFamily: initialVariant.fontFamily }}
+              className={`${BASE_WORD_CLASS} ${initialVariant.className}`}
             >
-              kejulipat
+              {initialVariant.text}
             </span>
-            <span className="font-medium tracking-tight text-[var(--fg-muted)]">
-              is here
-            </span>
+          </div>
+          <p className="mt-0.5 font-mono text-xs tracking-[0.22em] text-[var(--fg-muted)] uppercase sm:mt-1 sm:text-sm">
+            is here
           </p>
         </div>
       </div>

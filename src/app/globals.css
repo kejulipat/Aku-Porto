@@ -263,3 +263,20 @@ html.ruler-dragging {
     opacity: 0;
   }
 }
+
+.start-screen-vignette {
+  background: radial-gradient(
+    ellipse 30rem 13rem at 50% 50%,
+    color-mix(in srgb, var(--bg) 82%, transparent) 0%,
+    transparent 72%
+  );
+}
+
+.dark .start-screen-vignette {
+  background: radial-gradient(
+    ellipse 32rem 14rem at 50% 50%,
+    rgba(4, 4, 6, 0.92) 0%,
+    rgba(4, 4, 6, 0.45) 55%,
+    transparent 80%
+  );
+}

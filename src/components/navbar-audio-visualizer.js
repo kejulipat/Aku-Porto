@@ -34,19 +34,33 @@ function buildBinRanges(sampleRate, fftSize, binCount) {
   return ranges;
 }
 
-function wireAudioGraph(audioEl, ctx) {
+const DEFAULT_VOLUME = 0.25;
+
+function resolveTargetVolume(music) {
+  const raw = music?.volume;
+  if (typeof raw !== "number" || !Number.isFinite(raw)) {
+    return DEFAULT_VOLUME;
+  }
+  return Math.min(1, Math.max(0.05, raw));
+}
+
+function wireAudioGraph(audioEl, ctx, targetVolume) {
   const source = ctx.createMediaElementSource(audioEl);
-  const gain = ctx.createGain();
   const analyser = ctx.createAnalyser();
+  const gain = ctx.createGain();
 
   analyser.fftSize = 256;
   analyser.smoothingTimeConstant = 0.78;
   analyser.minDecibels = -85;
   analyser.maxDecibels = -15;
 
-  source.connect(gain);
-  gain.connect(analyser);
-  analyser.connect(ctx.destination);
+  // Keep analyser upstream of gain so FFT bars stay lively even at low speaker volume.
+  audioEl.volume = 1;
+  gain.gain.setValueAtTime(targetVolume, ctx.currentTime);
+
+  source.connect(analyser);
+  analyser.connect(gain);
+  gain.connect(ctx.destination);
 
   const freqData = new Uint8Array(analyser.frequencyBinCount);
   const binRanges = buildBinRanges(
@@ -60,21 +74,28 @@ function wireAudioGraph(audioEl, ctx) {
   return graph;
 }
 
-function getOrCreateAudioGraph(audioEl) {
+function getOrCreateAudioGraph(audioEl, targetVolume) {
   const cached = audioGraphCache.get(audioEl);
-  if (cached) return cached;
+  if (cached) {
+    audioEl.volume = 1;
+    return cached;
+  }
 
   const AudioCtx = window.AudioContext || window.webkitAudioContext;
   if (!AudioCtx) return null;
 
   const ctx = new AudioCtx();
-  return wireAudioGraph(audioEl, ctx);
+  return wireAudioGraph(audioEl, ctx, targetVolume);
 }
 
-async function tryCreateRunningGraph(audioEl) {
+async function tryCreateRunningGraph(audioEl, targetVolume) {
   const cached = audioGraphCache.get(audioEl);
   if (cached) {
-    return cached.ctx.state === "running" ? cached : null;
+    if (cached.ctx.state === "running") {
+      audioEl.volume = 1;
+      return cached;
+    }
+    return null;
   }
 
   const AudioCtx = window.AudioContext || window.webkitAudioContext;
@@ -93,7 +114,7 @@ async function tryCreateRunningGraph(audioEl) {
     return null;
   }
 
-  return wireAudioGraph(audioEl, ctx);
+  return wireAudioGraph(audioEl, ctx, targetVolume);
 }
 
 function computeFallbackBeatTarget(barIndex, nowMs) {
@@ -126,6 +147,7 @@ function computeFallbackBeatTarget(barIndex, nowMs) {
  */
 export function NavbarAudioVisualizer({ isCompact = false }) {
   const music = portfolioData.music;
+  const targetVolume = resolveTargetVolume(music);
   const [isPlaying, setIsPlaying] = useState(false);
   const [isAutoplayMuted, setIsAutoplayMuted] = useState(false);
   const prefersReducedMotion = useReducedMotion();
@@ -313,7 +335,8 @@ export function NavbarAudioVisualizer({ isCompact = false }) {
         if (!audio) return;
 
         audio.muted = false;
-        const graph = getOrCreateAudioGraph(audio);
+        const graph = getOrCreateAudioGraph(audio, targetVolume);
+        audio.volume = graph ? 1 : targetVolume;
         const resumePromise =
           graph && graph.ctx.state === "suspended"
             ? Promise.race([
@@ -327,8 +350,11 @@ export function NavbarAudioVisualizer({ isCompact = false }) {
         if (graph) {
           const now = graph.ctx.currentTime;
           graph.gain.gain.cancelScheduledValues(now);
-          graph.gain.gain.setValueAtTime(0.05, now);
-          graph.gain.gain.linearRampToValueAtTime(1, now + 0.22);
+          graph.gain.gain.setValueAtTime(
+            Math.min(0.02, targetVolume * 0.15),
+            now
+          );
+          graph.gain.gain.linearRampToValueAtTime(targetVolume, now + 0.22);
         }
 
         const playPromise = audio.paused ? audio.play() : Promise.resolve();
@@ -380,6 +406,7 @@ export function NavbarAudioVisualizer({ isCompact = false }) {
       // 1. Try full unmuted autoplay first (succeeds when browser MEI or site sound setting allows it).
       try {
         audio.muted = false;
+        audio.volume = targetVolume;
         await audio.play();
 
         if (
@@ -397,7 +424,7 @@ export function NavbarAudioVisualizer({ isCompact = false }) {
         setIsAutoplayMuted(false);
         setIsPlaying(true);
 
-        const graph = await tryCreateRunningGraph(audio);
+        const graph = await tryCreateRunningGraph(audio, targetVolume);
         if (
           !graph &&
           !cancelled &&
@@ -456,7 +483,7 @@ export function NavbarAudioVisualizer({ isCompact = false }) {
       cancelled = true;
       removeUnlockListeners();
     };
-  }, [music?.enabled, music?.src]);
+  }, [music?.enabled, music?.src, targetVolume]);
 
   useEffect(() => {
     const audio = audioRef.current;
@@ -496,7 +523,8 @@ export function NavbarAudioVisualizer({ isCompact = false }) {
 
       try {
         audio.muted = false;
-        const graph = getOrCreateAudioGraph(audio);
+        const graph = getOrCreateAudioGraph(audio, targetVolume);
+        audio.volume = graph ? 1 : targetVolume;
         const resumePromise =
           graph && graph.ctx.state === "suspended"
             ? graph.ctx.resume()
@@ -505,8 +533,11 @@ export function NavbarAudioVisualizer({ isCompact = false }) {
         if (graph) {
           const now = graph.ctx.currentTime;
           graph.gain.gain.cancelScheduledValues(now);
-          graph.gain.gain.setValueAtTime(0.05, now);
-          graph.gain.gain.linearRampToValueAtTime(1, now + 0.25);
+          graph.gain.gain.setValueAtTime(
+            Math.min(0.02, targetVolume * 0.15),
+            now
+          );
+          graph.gain.gain.linearRampToValueAtTime(targetVolume, now + 0.25);
         }
 
         const playPromise = audio.paused ? audio.play() : Promise.resolve();

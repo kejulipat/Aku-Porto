@@ -1,9 +1,14 @@
 import {
-  Caveat,
+  Archivo_Black,
+  Bebas_Neue,
+  Bricolage_Grotesque,
+  Chakra_Petch,
   Geist,
   Geist_Mono,
-  Playfair_Display,
+  Orbitron,
+  Oswald,
   Silkscreen,
+  Space_Grotesk,
   Syne,
 } from "next/font/google";
 import "./globals.css";
@@ -23,29 +28,76 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-const playfairDisplay = Playfair_Display({
-  variable: "--font-playfair",
-  subsets: ["latin"],
-  style: ["italic"],
-  weight: ["600"],
-});
-
 const silkscreen = Silkscreen({
   variable: "--font-silkscreen",
   subsets: ["latin"],
   weight: ["400"],
+  display: "swap",
+  preload: false,
 });
 
 const syne = Syne({
   variable: "--font-syne",
   subsets: ["latin"],
-  weight: ["700"],
+  weight: ["800"],
+  display: "swap",
+  preload: false,
 });
 
-const caveat = Caveat({
-  variable: "--font-caveat",
+const chakraPetch = Chakra_Petch({
+  variable: "--font-chakra",
   subsets: ["latin"],
-  weight: ["600"],
+  weight: ["700"],
+  display: "swap",
+  preload: false,
+});
+
+const archivoBlack = Archivo_Black({
+  variable: "--font-archivo-black",
+  subsets: ["latin"],
+  weight: ["400"],
+  display: "swap",
+  preload: false,
+});
+
+const bebasNeue = Bebas_Neue({
+  variable: "--font-bebas",
+  subsets: ["latin"],
+  weight: ["400"],
+  display: "swap",
+  preload: false,
+});
+
+const bricolageGrotesque = Bricolage_Grotesque({
+  variable: "--font-bricolage",
+  subsets: ["latin"],
+  weight: ["800"],
+  display: "swap",
+  preload: false,
+});
+
+const orbitron = Orbitron({
+  variable: "--font-orbitron",
+  subsets: ["latin"],
+  weight: ["800"],
+  display: "swap",
+  preload: false,
+});
+
+const oswald = Oswald({
+  variable: "--font-oswald",
+  subsets: ["latin"],
+  weight: ["700"],
+  display: "swap",
+  preload: false,
+});
+
+const spaceGrotesk = Space_Grotesk({
+  variable: "--font-space-grotesk",
+  subsets: ["latin"],
+  weight: ["700"],
+  display: "swap",
+  preload: false,
 });
 
 export const metadata = {
@@ -73,7 +125,7 @@ export default function RootLayout({ children }) {
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${geistSans.variable} ${geistMono.variable} ${playfairDisplay.variable} ${silkscreen.variable} ${syne.variable} ${caveat.variable} dark h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} ${silkscreen.variable} ${syne.variable} ${chakraPetch.variable} ${archivoBlack.variable} ${bebasNeue.variable} ${bricolageGrotesque.variable} ${orbitron.variable} ${oswald.variable} ${spaceGrotesk.variable} dark h-full antialiased`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />

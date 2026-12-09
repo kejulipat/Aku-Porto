@@ -26,6 +26,7 @@ export const portfolioData = {
     title: "Doomsday",
     artist: "MF DOOM",
     src: "/audio/doomsday.mp3",
+    volume: 0.25,
   },
   role: "Information Systems Student · Full-Stack Web Developer",
   tagline:
