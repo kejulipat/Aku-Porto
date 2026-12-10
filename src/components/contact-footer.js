@@ -6,6 +6,7 @@ import { CopyEmailButton } from "@/components/copy-email-button";
 import { Reveal } from "@/components/reveal";
 import { SectionHeader } from "@/components/section-divider";
 import { portfolioData } from "@/data/portfolio";
+import { sanitizeExternalUrl } from "@/lib/security";
 
 const ICON_MAP = {
   github: GitHubIcon,
@@ -15,6 +16,11 @@ const ICON_MAP = {
 };
 
 export function ContactFooter() {
+  const safeMailtoHref = sanitizeExternalUrl(
+    `mailto:${portfolioData.email}`,
+    { allowMailto: true }
+  );
+
   return (
     <footer id="contact" data-section-label="Contact" className="pb-20 md:pb-8">
       <SectionHeader
@@ -37,13 +43,15 @@ export function ContactFooter() {
               </div>
 
               <div className="flex flex-wrap items-center gap-2">
-                <a
-                  href={`mailto:${portfolioData.email}`}
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--accent-solid)] px-3.5 py-2 text-xs font-medium text-[var(--accent-fg)] transition-colors hover:bg-[var(--accent-solid-hover)] sm:text-sm"
-                >
-                  <Mail className="h-4 w-4" />
-                  Send Email
-                </a>
+                {safeMailtoHref ? (
+                  <a
+                    href={safeMailtoHref}
+                    className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--accent-solid)] px-3.5 py-2 text-xs font-medium text-[var(--accent-fg)] transition-colors hover:bg-[var(--accent-solid-hover)] sm:text-sm"
+                  >
+                    <Mail className="h-4 w-4" />
+                    Send Email
+                  </a>
+                ) : null}
                 <CopyEmailButton
                   email={portfolioData.email}
                   className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-[var(--border)] bg-[var(--surface-muted)] px-3.5 py-2 text-xs font-medium text-[var(--fg)] transition-colors hover:border-[var(--accent-border)] hover:bg-[var(--surface-hover)] sm:text-sm"
@@ -53,12 +61,17 @@ export function ContactFooter() {
 
             <div className="mt-5 grid grid-cols-1 gap-2 border-t border-[var(--border)] pt-4 sm:grid-cols-2">
               {portfolioData.socials.map((social) => {
+                const safeHref = sanitizeExternalUrl(social.href, {
+                  allowMailto: true,
+                });
+                if (!safeHref) return null;
+
                 const Icon = ICON_MAP[social.icon] || Globe;
-                const isExternal = social.href.startsWith("http");
+                const isExternal = safeHref.startsWith("https://");
                 return (
                   <a
                     key={social.label}
-                    href={social.href}
+                    href={safeHref}
                     target={isExternal ? "_blank" : undefined}
                     rel={isExternal ? "noopener noreferrer" : undefined}
                     className="group flex items-center justify-between rounded-md border border-[var(--border)] bg-[var(--bg)] px-3 py-2 text-xs transition-colors hover:border-[var(--accent-border)] hover:bg-[var(--surface-hover)]"

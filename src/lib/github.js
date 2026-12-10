@@ -1,3 +1,9 @@
+import {
+  isValidGitHubUsername,
+  sanitizeContributionEntries,
+  sanitizeExternalUrl,
+} from "./security.js";
+
 /**
  * Compute longest and current contribution streaks from chronological daily entries.
  */
@@ -34,10 +40,35 @@ function computeStreaks(contributions) {
   return { activeDays, longestStreak, currentStreak };
 }
 
+function emptyContributionsResult() {
+  return {
+    total: 0,
+    contributions: [],
+    currentStreak: 0,
+    longestStreak: 0,
+    activeDays: 0,
+    ok: false,
+  };
+}
+
+function emptyProfileResult(fallbackUrl) {
+  return {
+    publicRepos: null,
+    followers: null,
+    avatarUrl: null,
+    htmlUrl: fallbackUrl,
+    ok: false,
+  };
+}
+
 /**
  * Fetch last 12 months of GitHub contributions (cached for 1 hour on server).
  */
 export async function getGitHubContributions(username) {
+  if (!isValidGitHubUsername(username)) {
+    return emptyContributionsResult();
+  }
+
   try {
     const res = await fetch(
       `https://github-contributions-api.jogruber.de/v4/${encodeURIComponent(username)}?y=last`,
@@ -48,23 +79,17 @@ export async function getGitHubContributions(username) {
     );
 
     if (!res.ok) {
-      return {
-        total: 0,
-        contributions: [],
-        currentStreak: 0,
-        longestStreak: 0,
-        activeDays: 0,
-        ok: false,
-      };
+      return emptyContributionsResult();
     }
 
     const data = await res.json();
-    const contributions = Array.isArray(data?.contributions)
-      ? data.contributions
-      : [];
+    const contributions = sanitizeContributionEntries(data?.contributions);
 
     const totalFromApi =
-      typeof data?.total?.lastYear === "number" ? data.total.lastYear : null;
+      typeof data?.total?.lastYear === "number" &&
+      Number.isFinite(data.total.lastYear)
+        ? Math.max(0, Math.floor(data.total.lastYear))
+        : null;
     const total =
       totalFromApi ??
       contributions.reduce((sum, item) => sum + (item.count || 0), 0);
@@ -81,14 +106,7 @@ export async function getGitHubContributions(username) {
       ok: contributions.length > 0,
     };
   } catch {
-    return {
-      total: 0,
-      contributions: [],
-      currentStreak: 0,
-      longestStreak: 0,
-      activeDays: 0,
-      ok: false,
-    };
+    return emptyContributionsResult();
   }
 }
 
@@ -96,12 +114,19 @@ export async function getGitHubContributions(username) {
  * Fetch public GitHub profile summary (cached for 1 hour on server).
  */
 export async function getGitHubProfile(username) {
+  if (!isValidGitHubUsername(username)) {
+    return emptyProfileResult("https://github.com");
+  }
+
+  const fallbackHtmlUrl = `https://github.com/${encodeURIComponent(username)}`;
+
   try {
     const res = await fetch(
       `https://api.github.com/users/${encodeURIComponent(username)}`,
       {
         headers: {
           Accept: "application/vnd.github+json",
+          "User-Agent": "portoweb-portfolio",
         },
         next: { revalidate: 3600 },
         signal: AbortSignal.timeout(6000),
@@ -109,34 +134,28 @@ export async function getGitHubProfile(username) {
     );
 
     if (!res.ok) {
-      return {
-        publicRepos: null,
-        followers: null,
-        avatarUrl: null,
-        htmlUrl: `https://github.com/${username}`,
-        ok: false,
-      };
+      return emptyProfileResult(fallbackHtmlUrl);
     }
 
     const data = await res.json();
+    const publicRepos =
+      typeof data?.public_repos === "number" &&
+      Number.isFinite(data.public_repos)
+        ? Math.max(0, Math.floor(data.public_repos))
+        : null;
+    const followers =
+      typeof data?.followers === "number" && Number.isFinite(data.followers)
+        ? Math.max(0, Math.floor(data.followers))
+        : null;
+
     return {
-      publicRepos:
-        typeof data?.public_repos === "number" ? data.public_repos : null,
-      followers: typeof data?.followers === "number" ? data.followers : null,
-      avatarUrl: typeof data?.avatar_url === "string" ? data.avatar_url : null,
-      htmlUrl:
-        typeof data?.html_url === "string"
-          ? data.html_url
-          : `https://github.com/${username}`,
+      publicRepos,
+      followers,
+      avatarUrl: sanitizeExternalUrl(data?.avatar_url),
+      htmlUrl: sanitizeExternalUrl(data?.html_url) ?? fallbackHtmlUrl,
       ok: true,
     };
   } catch {
-    return {
-      publicRepos: null,
-      followers: null,
-      avatarUrl: null,
-      htmlUrl: `https://github.com/${username}`,
-      ok: false,
-    };
+    return emptyProfileResult(fallbackHtmlUrl);
   }
 }

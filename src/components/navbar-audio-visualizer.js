@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useReducedMotion } from "motion/react";
 import { portfolioData } from "@/data/portfolio";
+import { sanitizeAudioSrc } from "@/lib/security";
 
 const BAR_COUNT = 7;
 const REST_LEVELS = [0.38, 0.56, 0.72, 0.5, 0.68, 0.44, 0.34];
@@ -147,6 +148,7 @@ function computeFallbackBeatTarget(barIndex, nowMs) {
  */
 export function NavbarAudioVisualizer({ isCompact = false }) {
   const music = portfolioData.music;
+  const safeAudioSrc = sanitizeAudioSrc(music?.src);
   const targetVolume = resolveTargetVolume(music);
   const [isPlaying, setIsPlaying] = useState(false);
   const [isAutoplayMuted, setIsAutoplayMuted] = useState(false);
@@ -295,7 +297,7 @@ export function NavbarAudioVisualizer({ isCompact = false }) {
   }, [isPlaying, prefersReducedMotion]);
 
   useEffect(() => {
-    if (!music?.enabled || !music?.src) return;
+    if (!music?.enabled || !safeAudioSrc) return;
 
     let cancelled = false;
     let unlocking = false;
@@ -483,7 +485,7 @@ export function NavbarAudioVisualizer({ isCompact = false }) {
       cancelled = true;
       removeUnlockListeners();
     };
-  }, [music?.enabled, music?.src, targetVolume]);
+  }, [music?.enabled, safeAudioSrc, targetVolume]);
 
   useEffect(() => {
     const audio = audioRef.current;
@@ -501,7 +503,7 @@ export function NavbarAudioVisualizer({ isCompact = false }) {
     };
   }, []);
 
-  if (!music?.enabled || !music?.src) {
+  if (!music?.enabled || !safeAudioSrc) {
     return null;
   }
 
@@ -594,7 +596,7 @@ export function NavbarAudioVisualizer({ isCompact = false }) {
     <>
       <audio
         ref={audioRef}
-        src={music.src}
+        src={safeAudioSrc}
         autoPlay
         preload="auto"
         loop
