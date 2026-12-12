@@ -7,7 +7,11 @@ import { sanitizeExternalUrl } from "@/lib/security";
 
 export function ProjectsSection() {
   return (
-    <section id="projects" data-section-label="Projects">
+    <section
+      id="projects"
+      data-section-label="Projects"
+      className="snap-section flex min-h-[calc(100svh-3.5rem)] flex-col pb-16 md:pb-0"
+    >
       <SectionHeader
         index="03"
         title="Featured Projects"
@@ -25,14 +29,15 @@ export function ProjectsSection() {
         }
       />
 
-      <div className="divide-y divide-[var(--border)]">
-        {portfolioData.projects.map((project, idx) => {
-          const safeRepoUrl = sanitizeExternalUrl(project.repoUrl);
-          const safeLiveUrl = sanitizeExternalUrl(project.liveUrl);
+      <div className="flex flex-1 flex-col justify-center py-4 sm:py-6">
+        <div className="divide-y divide-[var(--border)] border-y border-[var(--border)]">
+          {portfolioData.projects.map((project, idx) => {
+            const safeRepoUrl = sanitizeExternalUrl(project.repoUrl);
+            const safeLiveUrl = sanitizeExternalUrl(project.liveUrl);
 
-          return (
-            <Reveal key={project.title} delay={idx * 0.05}>
-              <article className="group px-5 py-5 transition-colors hover:bg-[var(--surface-hover)]/60 sm:px-8 sm:py-6">
+            return (
+              <Reveal key={project.title} delay={idx * 0.05}>
+                <article className="group px-5 py-3.5 transition-colors hover:bg-[var(--surface-hover)]/60 sm:px-8 sm:py-5">
                 <div className="flex flex-wrap items-start justify-between gap-2">
                   <div className="flex items-center gap-2.5">
                     <span className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent)] transition-colors">
@@ -75,11 +80,11 @@ export function ProjectsSection() {
                   </div>
                 </div>
 
-                <p className="mt-3 text-sm leading-relaxed text-[var(--fg-muted)]">
+                <p className="mt-2 text-xs leading-relaxed text-[var(--fg-muted)] sm:mt-3 sm:text-sm">
                   {project.description}
                 </p>
 
-                <div className="mt-3.5 flex flex-wrap gap-1.5">
+                <div className="mt-2.5 flex flex-wrap gap-1.5 sm:mt-3.5">
                   {project.tags.map((tag) => (
                     <span
                       key={tag}
@@ -89,10 +94,11 @@ export function ProjectsSection() {
                     </span>
                   ))}
                 </div>
-              </article>
-            </Reveal>
-          );
-        })}
+                </article>
+              </Reveal>
+            );
+          })}
+        </div>
       </div>
     </section>
   );

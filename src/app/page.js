@@ -1,5 +1,6 @@
 import { ArrowUpRight } from "lucide-react";
 import { Suspense } from "react";
+import { AboutFlipCard } from "@/components/about-flip-card";
 import { ContactFooter } from "@/components/contact-footer";
 import { ExperienceSection } from "@/components/experience-section";
 import {
@@ -10,7 +11,7 @@ import { HeroSection } from "@/components/hero-section";
 import { Navbar } from "@/components/navbar";
 import { ProjectsSection } from "@/components/projects-section";
 import { Reveal } from "@/components/reveal";
-import { HatchDivider, SectionHeader } from "@/components/section-divider";
+import { SectionHeader } from "@/components/section-divider";
 import { TechStackSection } from "@/components/tech-stack-section";
 import { portfolioData } from "@/data/portfolio";
 import { getGitHubContributions } from "@/lib/github";
@@ -26,50 +27,63 @@ export default async function Home() {
         <main className="flex-1 bg-[var(--bg)]/92 backdrop-blur-md">
         <HeroSection highScore={githubContrib.total} />
 
-        <HatchDivider />
-
         {/* 01 · About */}
-        <section id="about" data-section-label="About">
+        <section
+          id="about"
+          data-section-label="About"
+          className="snap-section flex min-h-[calc(100svh-3.5rem)] flex-col pb-16 md:pb-0"
+        >
           <SectionHeader
             index="01"
             title="About"
             subtitle="Who I am and what I enjoy building."
           />
 
-          <div className="px-5 py-6 sm:px-8">
+          <div className="flex flex-1 flex-col justify-center px-5 py-4 sm:px-8 sm:py-6">
             <Reveal>
-              <div className="space-y-3 text-sm leading-relaxed text-[var(--fg-muted)] sm:text-base">
-                {portfolioData.bio.map((paragraph, idx) => (
-                  <p key={idx}>{paragraph}</p>
-                ))}
-              </div>
-
-              <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-3">
-                {portfolioData.highlights.map((item) => (
-                  <div
-                    key={item.label}
-                    className="rounded-lg border border-[var(--border)] bg-[var(--surface)] p-3.5 transition-colors hover:border-[var(--accent-border)]"
-                  >
-                    <span className="font-mono text-[11px] uppercase tracking-wider text-[var(--accent)]">
-                      {item.label}
-                    </span>
-                    <p className="mt-1 text-sm font-semibold text-[var(--fg)]">
-                      {item.value}
-                    </p>
-                    <p className="mt-0.5 text-xs text-[var(--fg-muted)]">
-                      {item.detail}
-                    </p>
+              <div className="grid grid-cols-1 items-center gap-5 md:grid-cols-[1fr_240px] md:gap-8 lg:grid-cols-[1fr_280px]">
+                <div>
+                  <div className="space-y-2.5 text-sm leading-relaxed text-[var(--fg-muted)] sm:space-y-3 sm:text-base">
+                    {portfolioData.bio.map((paragraph, idx) => (
+                      <p key={idx}>{paragraph}</p>
+                    ))}
                   </div>
-                ))}
+
+                  <div className="mt-4 grid grid-cols-2 gap-2.5 sm:mt-6 sm:grid-cols-3 sm:gap-3">
+                    {portfolioData.highlights.map((item, idx) => (
+                      <div
+                        key={item.label}
+                        className={`rounded-lg border border-[var(--border)] bg-[var(--surface)] p-3 transition-colors hover:border-[var(--accent-border)] sm:p-3.5 ${
+                          idx === 2 ? "col-span-2 sm:col-span-1" : ""
+                        }`}
+                      >
+                        <span className="font-mono text-[11px] uppercase tracking-wider text-[var(--accent)]">
+                          {item.label}
+                        </span>
+                        <p className="mt-1 text-sm font-semibold text-[var(--fg)]">
+                          {item.value}
+                        </p>
+                        <p className="mt-0.5 text-xs text-[var(--fg-muted)]">
+                          {item.detail}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Portrait flip card */}
+                <AboutFlipCard />
               </div>
             </Reveal>
           </div>
         </section>
 
-        <HatchDivider />
-
         {/* 02 · Live GitHub Activity */}
-        <section id="github" data-section-label="GitHub">
+        <section
+          id="github"
+          data-section-label="GitHub"
+          className="snap-section flex min-h-[calc(100svh-3.5rem)] flex-col pb-16 md:pb-0"
+        >
           <SectionHeader
             index="02"
             title="GitHub Activity"
@@ -87,24 +101,18 @@ export default async function Home() {
             }
           />
 
-          <Suspense fallback={<GitHubActivitySkeleton />}>
-            <GitHubActivity username={portfolioData.githubUsername} />
-          </Suspense>
+          <div className="flex flex-1 flex-col justify-center">
+            <Suspense fallback={<GitHubActivitySkeleton />}>
+              <GitHubActivity username={portfolioData.githubUsername} />
+            </Suspense>
+          </div>
         </section>
-
-        <HatchDivider />
 
         <ProjectsSection />
 
-        <HatchDivider />
-
         <ExperienceSection />
 
-        <HatchDivider />
-
         <TechStackSection />
-
-        <HatchDivider />
 
         <ContactFooter />
         </main>

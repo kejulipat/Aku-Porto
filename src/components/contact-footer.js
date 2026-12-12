@@ -22,15 +22,20 @@ export function ContactFooter() {
   );
 
   return (
-    <footer id="contact" data-section-label="Contact" className="pb-20 md:pb-8">
+    <footer
+      id="contact"
+      data-section-label="Contact"
+      className="snap-section flex min-h-[calc(100svh-3.5rem)] flex-col pb-20 md:pb-0"
+    >
       <SectionHeader
         index="06"
         title="Let's Connect"
         subtitle="Available for freelance projects, collaborations, or internship opportunities."
       />
 
-      <div className="px-5 py-6 sm:px-8">
-        <Reveal>
+      <div className="flex flex-1 flex-col justify-between px-5 py-6 sm:px-8 sm:py-8">
+        <div className="my-auto">
+          <Reveal>
           <div className="rounded-lg border border-[var(--border)] bg-[var(--surface)] p-5 sm:p-6">
             <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
               <div>
@@ -89,7 +94,8 @@ export function ContactFooter() {
               })}
             </div>
           </div>
-        </Reveal>
+          </Reveal>
+        </div>
 
         <div className="mt-6 flex flex-col items-center justify-between gap-2 text-center font-mono text-[11px] text-[var(--fg-subtle)] sm:flex-row sm:text-left">
           <span>

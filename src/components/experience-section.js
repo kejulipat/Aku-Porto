@@ -5,15 +5,19 @@ import { portfolioData } from "@/data/portfolio";
 
 export function ExperienceSection() {
   return (
-    <section id="experience" data-section-label="Experience">
+    <section
+      id="experience"
+      data-section-label="Experience"
+      className="snap-section flex min-h-[calc(100svh-3.5rem)] flex-col pb-16 md:pb-0"
+    >
       <SectionHeader
         index="04"
         title="Experience & Education"
         subtitle="Academic foundation and hands-on web development work."
       />
 
-      <div className="px-5 py-6 sm:px-8">
-        <div className="relative space-y-6 before:absolute before:bottom-2 before:left-[15px] before:top-2 before:w-px before:bg-[var(--border)]">
+      <div className="flex flex-1 flex-col justify-center px-5 py-4 sm:px-8 sm:py-6">
+        <div className="relative space-y-4 before:absolute before:bottom-2 before:left-[15px] before:top-2 before:w-px before:bg-[var(--border)] sm:space-y-6">
           {portfolioData.experience.map((item, idx) => {
             const isEdu = item.type === "Education";
             const Icon = isEdu ? GraduationCap : Briefcase;
@@ -24,7 +28,7 @@ export function ExperienceSection() {
                     <Icon className="h-3.5 w-3.5" />
                   </span>
 
-                  <div className="rounded-lg border border-[var(--border)] bg-[var(--surface)] p-4">
+                  <div className="rounded-lg border border-[var(--border)] bg-[var(--surface)] p-3.5 sm:p-4">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div>
                         <h3 className="text-sm font-semibold text-[var(--fg)] sm:text-base">

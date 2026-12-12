@@ -90,7 +90,8 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 4.5rem;
+  scroll-padding-top: 3.5rem;
+  scroll-snap-type: y mandatory;
 }
 
 body {
@@ -122,11 +123,18 @@ body {
 
 html.ruler-dragging {
   scroll-behavior: auto !important;
+  scroll-snap-type: none !important;
+}
+
+.snap-section {
+  scroll-snap-align: start;
+  scroll-snap-stop: normal;
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto !important;
+    scroll-snap-type: y proximity;
   }
 }
 
