@@ -91,6 +91,13 @@ export const portfolioData = {
       year: "2026",
       category: "Web GIS",
       role: "Full-Stack & Spatial UI",
+      image: "/projects/hotmap-1.webp",
+      images: [
+        { src: "/projects/hotmap-1.webp", caption: "Interactive Karhutla Map" },
+        { src: "/projects/hotmap-2.webp", caption: "Hero & Quick Filter" },
+        { src: "/projects/hotmap-3.webp", caption: "GIS Incident Dashboard" },
+        { src: "/projects/hotmap-4.webp", caption: "Forest Fire Field Visual" },
+      ],
       featured: true,
       description:
         "Operational Web GIS platform for reporting, spatial mapping, and monitoring forest and land fire (karhutla) response across Indonesia with real-time interactive layers.",
@@ -103,6 +110,13 @@ export const portfolioData = {
       year: "2026",
       category: "Company Profile",
       role: "Frontend & Brand System",
+      image: "/projects/rgk-1.webp",
+      images: [
+        { src: "/projects/rgk-1.webp", caption: "Hero & Studio Preview" },
+        { src: "/projects/rgk-2.webp", caption: "Service Catalog" },
+        { src: "/projects/rgk-3.webp", caption: "Client Portfolio Grid" },
+        { src: "/projects/rgk-4.webp", caption: "OpenGraph Brand Card" },
+      ],
       featured: true,
       description:
         "Official corporate web presence for PT Ruang Gemilang Kreatif engineered with Next.js App Router, clear editorial hierarchy, and responsive Tailwind CSS layouts.",
@@ -115,6 +129,10 @@ export const portfolioData = {
       year: "2025",
       category: "Web Portal",
       role: "UI Architecture & Frontend",
+      image: "/projects/sman3-1.webp",
+      images: [
+        { src: "/projects/sman3-1.webp", caption: "Campus Hero Gate" },
+      ],
       featured: true,
       description:
         "Modern school profile web application built with Next.js and React, featuring structured information architecture, fast page transitions, and mobile-first navigation.",
