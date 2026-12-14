@@ -39,31 +39,40 @@ export default async function Home() {
             subtitle="Who I am and what I enjoy building."
           />
 
-          <div className="flex flex-1 flex-col justify-center px-5 py-4 sm:px-8 sm:py-6">
+          <div className="flex flex-1 flex-col justify-center px-5 py-6 sm:px-8 sm:py-8">
             <Reveal>
-              <div className="grid grid-cols-1 items-center gap-5 md:grid-cols-[1fr_240px] md:gap-8 lg:grid-cols-[1fr_280px]">
+              <div className="grid grid-cols-1 items-center gap-6 md:grid-cols-[1fr_250px] md:gap-10 lg:grid-cols-[1fr_290px]">
                 <div>
-                  <div className="space-y-2.5 text-sm leading-relaxed text-[var(--fg-muted)] sm:space-y-3 sm:text-base">
+                  <div className="space-y-3.5 text-sm leading-relaxed text-[var(--fg-muted)] sm:space-y-4 sm:text-base">
                     {portfolioData.bio.map((paragraph, idx) => (
-                      <p key={idx}>{paragraph}</p>
+                      <p
+                        key={idx}
+                        className={
+                          idx === 0
+                            ? "text-base font-medium leading-relaxed text-[var(--fg)]/90 sm:text-lg"
+                            : undefined
+                        }
+                      >
+                        {paragraph}
+                      </p>
                     ))}
                   </div>
 
-                  <div className="mt-4 grid grid-cols-2 gap-2.5 sm:mt-6 sm:grid-cols-3 sm:gap-3">
+                  <div className="mt-6 grid grid-cols-2 gap-3 sm:mt-8 sm:grid-cols-3 sm:gap-3.5">
                     {portfolioData.highlights.map((item, idx) => (
                       <div
                         key={item.label}
-                        className={`rounded-lg border border-[var(--border)] bg-[var(--surface)] p-3 transition-colors hover:border-[var(--accent-border)] sm:p-3.5 ${
+                        className={`rounded-lg border border-[var(--border)] bg-[var(--surface)] p-3.5 transition-colors hover:border-[var(--accent-border)] sm:p-4 ${
                           idx === 2 ? "col-span-2 sm:col-span-1" : ""
                         }`}
                       >
                         <span className="font-mono text-[11px] uppercase tracking-wider text-[var(--accent)]">
                           {item.label}
                         </span>
-                        <p className="mt-1 text-sm font-semibold text-[var(--fg)]">
+                        <p className="mt-1.5 text-sm font-semibold text-[var(--fg)] sm:text-base">
                           {item.value}
                         </p>
-                        <p className="mt-0.5 text-xs text-[var(--fg-muted)]">
+                        <p className="mt-1 text-xs leading-relaxed text-[var(--fg-muted)] sm:text-[13px]">
                           {item.detail}
                         </p>
                       </div>
@@ -72,7 +81,12 @@ export default async function Home() {
                 </div>
 
                 {/* Portrait flip card */}
-                <AboutFlipCard />
+                <div className="flex flex-col items-center gap-2.5">
+                  <AboutFlipCard />
+                  <span className="font-mono text-[11px] text-[var(--fg-subtle)]">
+                    Click card to flip · Sun / Moon
+                  </span>
+                </div>
               </div>
             </Reveal>
           </div>

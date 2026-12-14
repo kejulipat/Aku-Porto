@@ -1,6 +1,6 @@
 export const portfolioData = {
-  name: "KejudiLipat",
-  initials: "KL",
+  name: "Yakobus Dimas Setiawan",
+  initials: "YDS",
   avatar: "/avatar.webp",
   avatarDark: "/avatar-dark.webp",
   handle: "kejulipat",
@@ -28,34 +28,35 @@ export const portfolioData = {
     src: "/audio/doomsday.mp3",
     volume: 0.25,
   },
-  role: "Information Systems Student · Full-Stack Web Developer",
+  role: "Information Systems Student at UNNES · Illustrator & Graphic Designer · Game Enthusiast",
   tagline:
-    "Building clean, fast web applications and interactive spatial tools with Next.js, Tailwind CSS, and modern JavaScript.",
+    "Bridging technology, data, and visual storytelling—crafting digital experiences that are both functional and visually compelling.",
   availability: {
     available: true,
     label: "Open to opportunities",
   },
-  location: "Indonesia (WIB / UTC+7)",
-  email: "kyumathelegend@gmail.com",
+  location: "Semarang, Jawa Tengah, Indonesia",
+  email: "yakobusdimastwn@gmail.com",
   bio: [
-    "I'm an Information Systems student and web developer focused on crafting minimalist, performant digital products—from operational Web GIS dashboards to responsive company profiles.",
-    "I care deeply about clean architectural grids, thoughtful micro-interactions, and shipping practical software that feels effortless to use across desktop and mobile.",
+    "I am an Information Systems student at Universitas Negeri Semarang with a deep passion for the intersection of technology, data, and visual storytelling.",
+    "As both a Game Enthusiast and an Illustrator, I thrive on creating digital experiences that are not only functional but also visually compelling—from web applications and Web GIS tools to graphic and media work.",
+    "Active in campus media and creative organizations at UNNES, combining technical execution with photography, videography, and editorial design.",
   ],
   highlights: [
     {
       label: "Focus",
-      value: "Web Apps & GIS",
-      detail: "App Router, Interactive Maps & UI Systems",
+      value: "Web, GIS & Visuals",
+      detail: "Next.js web apps, illustration, and graphic design",
     },
     {
-      label: "Core Stack",
-      value: "Next.js · Tailwind",
-      detail: "React 19, Tailwind v4 & Motion",
+      label: "Creative Media",
+      value: "Photo, Video & Edit",
+      detail: "Visual storytelling, cinematography, and media production",
     },
     {
       label: "Education",
-      value: "Information Systems",
-      detail: "Undergraduate · Indonesia",
+      value: "Sistem Informasi",
+      detail: "Universitas Negeri Semarang (Aug 2024 — 2028)",
     },
   ],
   socials: [
@@ -67,15 +68,14 @@ export const portfolioData = {
     },
     {
       label: "Email",
-      handle: "kyumathelegend@gmail.com",
-      href: "mailto:kyumathelegend@gmail.com",
+      handle: "yakobusdimastwn@gmail.com",
+      href: "mailto:yakobusdimastwn@gmail.com",
       icon: "mail",
     },
-    // Edit these links when you're ready to connect your public profiles
     {
       label: "LinkedIn",
-      handle: "linkedin.com/in/kejulipat",
-      href: "https://linkedin.com/in/kejulipat",
+      handle: "in/yakobus-dimas-setiawan",
+      href: "https://www.linkedin.com/in/yakobus-dimas-setiawan",
       icon: "linkedin",
     },
     {
@@ -89,9 +89,11 @@ export const portfolioData = {
     {
       title: "HotMap",
       year: "2026",
+      category: "Web GIS",
+      role: "Full-Stack & Spatial UI",
       featured: true,
       description:
-        "Operational Web GIS application for reporting, spatial mapping, and monitoring forest and land fire (karhutla) response across Indonesia.",
+        "Operational Web GIS platform for reporting, spatial mapping, and monitoring forest and land fire (karhutla) response across Indonesia with real-time interactive layers.",
       tags: ["Next.js", "JavaScript", "Web GIS", "Tailwind CSS"],
       liveUrl: "https://petahotpsotindonesia.vercel.app/",
       repoUrl: "https://github.com/kejulipat/HotMap",
@@ -99,9 +101,11 @@ export const portfolioData = {
     {
       title: "Ruang Gemilang Karya",
       year: "2026",
+      category: "Company Profile",
+      role: "Frontend & Brand System",
       featured: true,
       description:
-        "Official company profile website for PT Ruang Gemilang Kreatif engineered with Next.js App Router, clean typography, and responsive Tailwind CSS layouts.",
+        "Official corporate web presence for PT Ruang Gemilang Kreatif engineered with Next.js App Router, clear editorial hierarchy, and responsive Tailwind CSS layouts.",
       tags: ["Next.js", "App Router", "Tailwind CSS", "JavaScript"],
       liveUrl: "https://ruang2k.vercel.app/",
       repoUrl: "https://github.com/kejulipat/Ruang-Gemilang-Karya",
@@ -109,9 +113,11 @@ export const portfolioData = {
     {
       title: "SMAN 3 Kota Serang",
       year: "2025",
+      category: "Web Portal",
+      role: "UI Architecture & Frontend",
       featured: true,
       description:
-        "Modern school profile web application built with Next.js and React, featuring structured information architecture and mobile-first navigation.",
+        "Modern school profile web application built with Next.js and React, featuring structured information architecture, fast page transitions, and mobile-first navigation.",
       tags: ["Next.js", "React", "Tailwind CSS"],
       liveUrl: "https://sman3kotaserang.vercel.app",
       repoUrl: "https://github.com/kejulipat/Bljr-Nextjs",
@@ -119,36 +125,62 @@ export const portfolioData = {
   ],
   experience: [
     {
-      period: "2024 — Present",
-      role: "Freelance & Project Web Developer",
-      organization: "Independent",
-      type: "Projects",
+      period: "Mar 2026 — Dec 2026",
+      role: "Ahli Staff Media Komunikasi dan Informasi",
+      organization: "UKM RIPTEK UNNES · Semarang",
+      type: "Organization",
       summary:
-        "Designing and shipping full-stack web applications, company profiles, and operational Web GIS tools using Next.js, React, and Tailwind CSS.",
-      skills: ["Next.js", "React", "Tailwind CSS", "Web GIS", "Vercel"],
+        "Serving as Media, Communication, and Information staff at UKM RIPTEK UNNES, producing visual communication assets and digital media coverage.",
+      skills: ["Graphic Design", "Visual Storytelling", "Media & Info"],
     },
     {
-      period: "2023 — Present",
-      role: "Information Systems Undergraduate",
-      organization: "University",
+      period: "Mar 2026 — Dec 2026",
+      role: "Ahli Staff Divisi Fotografi & Sinematografi",
+      organization: "SCREENSHOT ILKOM UNNES · Semarang",
+      type: "Organization",
+      summary:
+        "Contributing to photography, cinematography, and post-production editing for Computer Science student media documentation at UNNES.",
+      skills: ["Photography", "Videography", "Editing"],
+    },
+    {
+      period: "Jun 2025 — Sep 2025",
+      role: "Kepanitiaan Interface 2025",
+      organization: "Himpunan Mahasiswa Ilmu Komputer FMIPA UNNES",
+      type: "Committee",
+      summary:
+        "Actively supported field operations for \"Interface 2025\", the Computer Science UNNES freshmen welcoming event themed \"System Ready: Run As One\"—ensuring smooth event flow and participant comfort through precise technical execution.",
+      skills: ["Field Operations", "Technical Execution", "Team Coordination"],
+    },
+    {
+      period: "Aug 2024 — 2028",
+      role: "Information Systems (Sistem Informasi)",
+      organization: "Universitas Negeri Semarang (UNNES)",
       type: "Education",
       summary:
-        "Studying software engineering, database systems, spatial information systems, and human-computer interaction while building real-world web projects.",
-      skills: ["System Analysis", "JavaScript", "UI/UX", "Git & GitHub"],
+        "Undergraduate studies in Information Systems focusing on software engineering, data systems, web development, and visual interaction. Certified in \"Memulai Pemrograman Dengan C\".",
+      skills: ["Information Systems", "Web Development", "C Programming"],
     },
   ],
   techStack: [
     {
-      category: "Frontend",
-      items: ["Next.js 16", "React 19", "JavaScript (ES2025)", "HTML5 / CSS3"],
+      category: "Frontend & Code",
+      description: "Core web frameworks and programming fundamentals for fast, structured apps.",
+      items: ["Next.js 16", "React 19", "JavaScript (ES2025)", "C (Certified)"],
     },
     {
       category: "Styling & Motion",
-      items: ["Tailwind CSS v4", "Motion", "Responsive Grid Systems", "Dark / Light Themes"],
+      description: "Design tokens, responsive grids, and physics-based micro-interactions.",
+      items: ["Tailwind CSS v4", "Motion", "Responsive Grids", "Dark / Light Themes"],
     },
     {
-      category: "GIS & Tooling",
+      category: "GIS & Web Tooling",
+      description: "Spatial interfaces, version control, REST APIs, and cloud deployment.",
       items: ["Web GIS", "Git & GitHub", "REST APIs", "Vercel"],
+    },
+    {
+      category: "Visual & Creative",
+      description: "Illustration, graphic design, photography, videography, and post-editing.",
+      items: ["Illustration", "Graphic Design", "Photography & Video", "Editing & Figma"],
     },
   ],
 };

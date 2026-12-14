@@ -17,19 +17,20 @@ export function SectionHeader({
   return (
     <>
       {showHatch ? <HatchDivider /> : null}
-      <div className="flex shrink-0 flex-wrap items-end justify-between gap-3 border-b border-[var(--border)] px-5 py-4 sm:px-8">
+      <div className="flex shrink-0 flex-wrap items-end justify-between gap-3 border-b border-[var(--border)] px-5 py-5 sm:px-8 sm:py-6">
         <div>
-          <div className="flex items-center gap-2">
-            <span className="font-mono text-xs font-medium text-[var(--accent)]">
+          <div className="flex items-center gap-2.5">
+            <span className="rounded border border-[var(--accent-border)] bg-[var(--accent-soft)] px-1.5 py-0.5 font-mono text-xs font-semibold text-[var(--accent)]">
               {index}
             </span>
-            <span className="h-px w-4 bg-[var(--accent)]/55" />
-            <h2 className="text-lg font-semibold tracking-tight text-[var(--fg)] sm:text-xl">
+            <h2 className="text-xl font-bold tracking-tight text-[var(--fg)] sm:text-2xl lg:text-[26px]">
               {title}
             </h2>
           </div>
           {subtitle ? (
-            <p className="mt-1 text-sm text-[var(--fg-muted)]">{subtitle}</p>
+            <p className="mt-1.5 text-sm text-[var(--fg-muted)] sm:text-base">
+              {subtitle}
+            </p>
           ) : null}
         </div>
         {action ? <div>{action}</div> : null}

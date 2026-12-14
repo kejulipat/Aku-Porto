@@ -23,16 +23,16 @@ export async function GitHubActivity({ username }) {
 
 export function GitHubActivitySkeleton() {
   return (
-    <div className="px-5 py-6 sm:px-8">
-      <div className="mb-4 grid grid-cols-3 divide-x divide-[var(--border)] rounded-lg border border-[var(--border)] bg-[var(--surface)]">
-        {[0, 1, 2].map((item) => (
-          <div key={item} className="px-4 py-3">
+    <div className="px-5 py-6 sm:px-8 sm:py-8">
+      <div className="mb-4 grid grid-cols-2 divide-x divide-y divide-[var(--border)] rounded-lg border border-[var(--border)] bg-[var(--surface)] sm:grid-cols-4 sm:divide-y-0">
+        {[0, 1, 2, 3].map((item) => (
+          <div key={item} className="px-4 py-3.5 sm:py-4">
             <div className="h-3 w-20 animate-pulse rounded bg-[var(--surface-muted)]" />
-            <div className="mt-2 h-5 w-12 animate-pulse rounded bg-[var(--surface-muted)]" />
+            <div className="mt-2.5 h-6 w-14 animate-pulse rounded bg-[var(--surface-muted)]" />
           </div>
         ))}
       </div>
-      <div className="h-[168px] animate-pulse rounded-lg border border-[var(--border)] bg-[var(--surface)]" />
+      <div className="h-[200px] animate-pulse rounded-lg border border-[var(--border)] bg-[var(--surface)]" />
     </div>
   );
 }
