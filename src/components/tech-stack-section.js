@@ -10,7 +10,7 @@ export function TechStackSection() {
       className="snap-section flex min-h-[calc(100svh-3.5rem)] flex-col pb-16 md:pb-0"
     >
       <SectionHeader
-        index="05"
+        index="04"
         title="Tech Stack"
         subtitle="Tools and technologies I use to ship fast, maintainable interfaces."
       />

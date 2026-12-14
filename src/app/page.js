@@ -92,14 +92,21 @@ export default async function Home() {
           </div>
         </section>
 
-        {/* 02 · Live GitHub Activity */}
+        {/* 02 · Experience & Education (right below About Me) */}
+        <ExperienceSection />
+
+        <ProjectsSection />
+
+        <TechStackSection />
+
+        {/* 05 · Live GitHub Activity (at bottom above Contact) */}
         <section
           id="github"
           data-section-label="GitHub"
           className="snap-section flex min-h-[calc(100svh-3.5rem)] flex-col pb-16 md:pb-0"
         >
           <SectionHeader
-            index="02"
+            index="05"
             title="GitHub Activity"
             subtitle="Live commit contributions from the past 12 months."
             action={
@@ -121,12 +128,6 @@ export default async function Home() {
             </Suspense>
           </div>
         </section>
-
-        <ProjectsSection />
-
-        <ExperienceSection />
-
-        <TechStackSection />
 
         <ContactFooter />
         </main>

@@ -145,37 +145,81 @@ export const portfolioData = {
     {
       period: "Mar 2026 — Dec 2026",
       role: "Ahli Staff Media Komunikasi dan Informasi",
-      organization: "UKM RIPTEK UNNES · Semarang",
+      organization: "UKM RIPTEK UNNES",
+      location: "Semarang, Jawa Tengah, Indonesia",
       type: "Organization",
       summary:
         "Serving as Media, Communication, and Information staff at UKM RIPTEK UNNES, producing visual communication assets and digital media coverage.",
+      highlights: [
+        "Designed visual communication materials and publication assets for organization programs.",
+        "Managed digital information delivery and visual storytelling across campus media channels.",
+        "Collaborated with cross-division teams to document research and technology initiatives.",
+      ],
+      photos: [
+        { label: "Photo 01 · Publication", src: null },
+        { label: "Photo 02 · Media Coverage", src: null },
+        { label: "Photo 03 · Team Activity", src: null },
+      ],
       skills: ["Graphic Design", "Visual Storytelling", "Media & Info"],
     },
     {
       period: "Mar 2026 — Dec 2026",
       role: "Ahli Staff Divisi Fotografi & Sinematografi",
-      organization: "SCREENSHOT ILKOM UNNES · Semarang",
+      organization: "SCREENSHOT ILKOM UNNES",
+      location: "Semarang, Jawa Tengah, Indonesia",
       type: "Organization",
       summary:
         "Contributing to photography, cinematography, and post-production editing for Computer Science student media documentation at UNNES.",
+      highlights: [
+        "Captured event photography and video footage for Computer Science student activities.",
+        "Handled post-production photo & video editing to maintain cohesive visual quality.",
+        "Supported creative framing and visual documentation with the cinematography division.",
+      ],
+      photos: [
+        { label: "Photo 01 · Photography", src: null },
+        { label: "Photo 02 · Cinematography", src: null },
+        { label: "Photo 03 · Post-Production", src: null },
+      ],
       skills: ["Photography", "Videography", "Editing"],
     },
     {
       period: "Jun 2025 — Sep 2025",
       role: "Kepanitiaan Interface 2025",
       organization: "Himpunan Mahasiswa Ilmu Komputer FMIPA UNNES",
+      location: "Semarang, Jawa Tengah, Indonesia",
       type: "Committee",
       summary:
         "Actively supported field operations for \"Interface 2025\", the Computer Science UNNES freshmen welcoming event themed \"System Ready: Run As One\"—ensuring smooth event flow and participant comfort through precise technical execution.",
+      highlights: [
+        "Coordinated on-site field operations throughout the \"System Ready: Run As One\" orientation.",
+        "Maintained smooth schedule transitions and technical readiness across event sessions.",
+        "Supported freshmen participant comfort and rapid troubleshooting on the ground.",
+      ],
+      photos: [
+        { label: "Photo 01 · Field Ops", src: null },
+        { label: "Photo 02 · Interface 2025", src: null },
+        { label: "Photo 03 · Committee", src: null },
+      ],
       skills: ["Field Operations", "Technical Execution", "Team Coordination"],
     },
     {
       period: "Aug 2024 — 2028",
       role: "Information Systems (Sistem Informasi)",
       organization: "Universitas Negeri Semarang (UNNES)",
+      location: "Semarang, Jawa Tengah, Indonesia",
       type: "Education",
       summary:
         "Undergraduate studies in Information Systems focusing on software engineering, data systems, web development, and visual interaction. Certified in \"Memulai Pemrograman Dengan C\".",
+      highlights: [
+        "Pursuing Bachelor's degree in Information Systems (2024 — 2028).",
+        "Completed certification: \"Memulai Pemrograman Dengan C\".",
+        "Applying systems analysis and frontend engineering to public Next.js & Web GIS projects.",
+      ],
+      photos: [
+        { label: "Photo 01 · Campus", src: null },
+        { label: "Photo 02 · Certification", src: null },
+        { label: "Photo 03 · Study & Projects", src: null },
+      ],
       skills: ["Information Systems", "Web Development", "C Programming"],
     },
   ],

@@ -91,7 +91,6 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 3.5rem;
-  scroll-snap-type: y mandatory;
 }
 
 body {
@@ -123,18 +122,40 @@ body {
 
 html.ruler-dragging {
   scroll-behavior: auto !important;
-  scroll-snap-type: none !important;
-}
-
-.snap-section {
-  scroll-snap-align: start;
-  scroll-snap-stop: normal;
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto !important;
-    scroll-snap-type: y proximity;
+  }
+}
+
+@keyframes experience-marquee-right {
+  0% {
+    transform: translate3d(0%, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.experience-marquee-track {
+  animation: experience-marquee-right 34s linear infinite;
+  will-change: transform;
+}
+
+.experience-marquee-wrap:hover .experience-marquee-track,
+.experience-marquee-wrap:focus-within .experience-marquee-track,
+.experience-marquee-track[data-paused="true"] {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .experience-marquee-track {
+    animation: none;
+  }
+  .experience-marquee-clone {
+    display: none;
   }
 }
 

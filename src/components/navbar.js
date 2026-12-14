@@ -7,10 +7,10 @@ import {
   useReducedMotion,
 } from "motion/react";
 import {
+  Briefcase,
   FolderGit2,
   GitCommitHorizontal,
   Home,
-  Layers,
   Mail,
   Moon,
   Sun,
@@ -24,47 +24,47 @@ import { portfolioData } from "@/data/portfolio";
 const ALL_SECTION_IDS = [
   "home",
   "about",
-  "github",
-  "projects",
   "experience",
+  "projects",
   "stack",
+  "github",
   "contact",
 ];
 
 const desktopLinks = [
   { id: "home", label: "Home", href: "#home" },
   { id: "about", label: "About", href: "#about" },
-  { id: "github", label: "GitHub", href: "#github" },
-  { id: "projects", label: "Projects", href: "#projects" },
   { id: "experience", label: "Experience", href: "#experience" },
+  { id: "projects", label: "Projects", href: "#projects" },
+  { id: "github", label: "GitHub", href: "#github" },
   { id: "contact", label: "Contact", href: "#contact" },
 ];
 
 const mobileLinks = [
   { id: "home", label: "Home", href: "#home", icon: Home },
-  { id: "github", label: "GitHub", href: "#github", icon: GitCommitHorizontal },
+  { id: "experience", label: "Exp", href: "#experience", icon: Briefcase },
   { id: "projects", label: "Projects", href: "#projects", icon: FolderGit2 },
-  { id: "stack", label: "Stack", href: "#stack", icon: Layers },
+  { id: "github", label: "GitHub", href: "#github", icon: GitCommitHorizontal },
   { id: "contact", label: "Contact", href: "#contact", icon: Mail },
 ];
 
 const DESKTOP_SECTION_MAP = {
   home: "home",
   about: "about",
-  github: "github",
-  projects: "projects",
   experience: "experience",
-  stack: "experience",
+  projects: "projects",
+  stack: "projects",
+  github: "github",
   contact: "contact",
 };
 
 const MOBILE_SECTION_MAP = {
   home: "home",
   about: "home",
-  github: "github",
+  experience: "experience",
   projects: "projects",
-  experience: "projects",
-  stack: "stack",
+  stack: "projects",
+  github: "github",
   contact: "contact",
 };
 
