@@ -12,6 +12,8 @@ export function ProjectCurtainGallery({
   images,
   href,
   indexLabel,
+  isClone = false,
+  showInitialCurtain = true,
 }) {
   const prefersReducedMotion = useReducedMotion();
   const slides = images && images.length > 0 ? images : [];
@@ -86,6 +88,7 @@ export function ProjectCurtainGallery({
               href={href}
               target="_blank"
               rel="noopener noreferrer"
+              tabIndex={isClone ? -1 : undefined}
               aria-label={`Open ${title} — ${currentSlide.caption || "Preview"}`}
               className="block h-full w-full"
             >
@@ -94,7 +97,7 @@ export function ProjectCurtainGallery({
                 alt={`${title} — ${currentSlide.caption || "preview"}`}
                 fill
                 unoptimized
-                sizes="(max-width: 640px) 100vw, 250px"
+                sizes="(max-width: 640px) 82vw, 460px"
                 className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
               />
             </a>
@@ -104,7 +107,7 @@ export function ProjectCurtainGallery({
               alt={`${title} — ${currentSlide.caption || "preview"}`}
               fill
               unoptimized
-              sizes="(max-width: 640px) 100vw, 250px"
+              sizes="(max-width: 640px) 82vw, 460px"
               className="object-cover object-top"
             />
           )}
@@ -112,7 +115,7 @@ export function ProjectCurtainGallery({
       </AnimatePresence>
 
       {/* Initial Scroll-In Curtain Reveal */}
-      {!prefersReducedMotion ? (
+      {showInitialCurtain && !isClone && !prefersReducedMotion ? (
         <motion.div
           aria-hidden="true"
           initial={{ scaleX: 1 }}
@@ -150,6 +153,7 @@ export function ProjectCurtainGallery({
           <div className="pointer-events-auto flex shrink-0 items-center gap-1">
             <button
               type="button"
+              tabIndex={isClone ? -1 : undefined}
               onClick={(e) => {
                 e.preventDefault();
                 e.stopPropagation();
@@ -165,6 +169,7 @@ export function ProjectCurtainGallery({
             </span>
             <button
               type="button"
+              tabIndex={isClone ? -1 : undefined}
               onClick={(e) => {
                 e.preventDefault();
                 e.stopPropagation();

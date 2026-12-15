@@ -10,17 +10,14 @@ import {
   GraduationCap,
   ImageIcon,
   MapPin,
-  Pause,
-  Play,
   Users,
   X,
 } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { Reveal } from "@/components/reveal";
 import { SectionHeader } from "@/components/section-divider";
 import { portfolioData } from "@/data/portfolio";
 
-const TICK_COUNT = 25;
-const TICKS = Array.from({ length: TICK_COUNT }, (_, i) => i);
 const emptySubscribe = () => () => {};
 
 function usePortalTarget() {
@@ -41,19 +38,17 @@ function ExperienceTypeIcon({ type }) {
   return <Briefcase className="h-4 w-4" />;
 }
 
-function ExperienceCard({ item, index, isClone = false, onOpen }) {
+function ExperienceCard({ item, index, onOpen }) {
   const indexLabel = String(index + 1).padStart(2, "0");
 
   return (
     <button
       type="button"
-      tabIndex={isClone ? -1 : 0}
-      aria-hidden={isClone || undefined}
       onClick={() => onOpen(index)}
-      className="group flex min-h-[268px] w-[78vw] max-w-[340px] shrink-0 cursor-pointer flex-col justify-between border border-[var(--border-strong)] bg-[var(--surface)] p-5 text-left transition-colors duration-300 hover:border-[var(--accent-border)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] sm:min-h-[290px] sm:w-[400px] sm:max-w-none md:min-h-[308px] md:w-[460px] md:p-6 lg:w-[500px]"
+      className="group flex h-full w-full cursor-pointer flex-col justify-between rounded-lg border border-[var(--border)] bg-[var(--surface)] p-5 text-left transition-colors duration-300 hover:border-[var(--accent-border)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] sm:p-6"
     >
       <div className="w-full">
-        {/* Top meta bar moved inside the card */}
+        {/* Top meta bar */}
         <div className="flex items-center justify-between gap-2 border-b border-[var(--border)]/70 pb-3 font-mono text-[11px] sm:text-xs">
           <span className="inline-flex items-center gap-2 text-[var(--fg-muted)]">
             <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center border border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent)]">
@@ -69,14 +64,14 @@ function ExperienceCard({ item, index, isClone = false, onOpen }) {
           </span>
         </div>
 
-        <h3 className="mt-4 text-base font-semibold leading-snug tracking-tight text-[var(--fg)] transition-colors group-hover:text-[var(--accent)] sm:text-lg md:text-xl">
+        <h3 className="mt-4 text-base font-semibold leading-snug tracking-tight text-[var(--fg)] transition-colors group-hover:text-[var(--accent)] sm:text-lg">
           {item.role}
         </h3>
         <p className="mt-1 font-mono text-xs text-[var(--accent)] sm:text-[13px]">
           {item.organization}
         </p>
 
-        <p className="mt-3 line-clamp-3 text-xs leading-relaxed text-[var(--fg-muted)] sm:text-sm md:text-[15px]">
+        <p className="mt-3 text-sm leading-relaxed text-[var(--fg-muted)]">
           {item.summary}
         </p>
       </div>
@@ -86,7 +81,7 @@ function ExperienceCard({ item, index, isClone = false, onOpen }) {
           {item.skills.map((skill) => (
             <span
               key={skill}
-              className="border border-[var(--border)] bg-[var(--bg)]/70 px-2.5 py-0.5 font-mono text-[11px] text-[var(--fg-subtle)] sm:text-xs"
+              className="rounded border border-[var(--border)] bg-[var(--bg)]/70 px-2.5 py-0.5 font-mono text-xs text-[var(--fg-subtle)]"
             >
               {skill}
             </span>
@@ -287,7 +282,6 @@ function ExperienceDetailModal({ item, onClose }) {
 
 export function ExperienceSection() {
   const items = portfolioData.experience;
-  const [isPaused, setIsPaused] = useState(false);
   const [selectedIndex, setSelectedIndex] = useState(null);
   const portalTarget = usePortalTarget();
 
@@ -298,102 +292,29 @@ export function ExperienceSection() {
     <section
       id="experience"
       data-section-label="Experience"
-      className="relative flex min-h-[calc(100svh-3.5rem)] flex-col pb-16 md:pb-0"
+      className="snap-section flex min-h-[calc(100svh-3.5rem)] flex-col pb-16 md:pb-0"
     >
       <SectionHeader
         index="02"
         title="Experience & Education"
         subtitle="Organizations, committees, and academic journey at Universitas Negeri Semarang."
-        action={
-          <button
-            type="button"
-            onClick={() => setIsPaused((prev) => !prev)}
-            aria-pressed={isPaused}
-            className="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-[var(--border)] bg-[var(--surface)] px-2.5 py-1 font-mono text-xs text-[var(--fg-muted)] transition-colors hover:border-[var(--accent-border)] hover:text-[var(--accent)]"
-          >
-            {isPaused ? (
-              <>
-                <Play className="h-3 w-3" />
-                <span>Resume</span>
-              </>
-            ) : (
-              <>
-                <Pause className="h-3 w-3" />
-                <span>Pause</span>
-              </>
-            )}
-          </button>
-        }
       />
 
-      <div className="flex flex-1 flex-col justify-between py-6 sm:py-8">
-        {/* Top Tick-Bar Aesthetic Header */}
-        <div className="flex justify-center px-5 sm:px-8" aria-hidden="true">
-          <div className="flex items-center gap-[9px]">
-            {TICKS.map((t) => (
-              <span
-                key={t}
-                className={`h-3.5 w-px ${
-                  t % 6 === 0
-                    ? "bg-[var(--border-strong)]"
-                    : "bg-[var(--border)]"
-                }`}
+      <div className="flex flex-1 flex-col justify-center px-5 py-6 sm:px-8 sm:py-8">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+          {items.map((item, idx) => (
+            <Reveal
+              key={`${item.role}-${item.period}`}
+              delay={idx * 0.05}
+              className="h-full"
+            >
+              <ExperienceCard
+                item={item}
+                index={idx}
+                onOpen={setSelectedIndex}
               />
-            ))}
-          </div>
-        </div>
-
-        {/* Continuous Seamless Loop Track */}
-        <div className="experience-marquee-wrap relative my-auto flex items-center overflow-hidden py-4 [mask-image:linear-gradient(to_right,transparent,black_5%,black_95%,transparent)]">
-          {/* Subtle Center Crosshair (+) */}
-          <svg
-            aria-hidden="true"
-            width="20"
-            height="20"
-            viewBox="0 0 20 20"
-            fill="none"
-            className="pointer-events-none absolute left-1/2 top-1/2 z-0 -translate-x-1/2 -translate-y-1/2 text-[var(--fg-subtle)]/30"
-          >
-            <path d="M10 2V18M2 10H18" stroke="currentColor" strokeWidth="1" />
-          </svg>
-
-          <div
-            data-paused={isPaused || selectedItem ? "true" : "false"}
-            className="experience-marquee-track relative z-10 flex w-max"
-          >
-            {/* Primary Set */}
-            <div className="flex items-stretch gap-5 pr-5 md:gap-8 md:pr-8">
-              {items.map((item, idx) => (
-                <ExperienceCard
-                  key={`a-${item.role}-${item.period}`}
-                  item={item}
-                  index={idx}
-                  onOpen={setSelectedIndex}
-                />
-              ))}
-            </div>
-
-            {/* Duplicate Set for Seamless Infinite Loop */}
-            <div className="experience-marquee-clone flex items-stretch gap-5 pr-5 md:gap-8 md:pr-8">
-              {items.map((item, idx) => (
-                <ExperienceCard
-                  key={`b-${item.role}-${item.period}`}
-                  item={item}
-                  index={idx}
-                  isClone
-                  onOpen={setSelectedIndex}
-                />
-              ))}
-            </div>
-          </div>
-        </div>
-
-        {/* Bottom Status Bar */}
-        <div className="flex items-center justify-between px-5 font-mono text-[11px] text-[var(--fg-subtle)] sm:px-8">
-          <span>
-            {isPaused || selectedItem ? "Paused" : "Auto-gliding"} · Click any card for details
-          </span>
-          <span>{String(items.length).padStart(2, "0")} entries</span>
+            </Reveal>
+          ))}
         </div>
       </div>
 

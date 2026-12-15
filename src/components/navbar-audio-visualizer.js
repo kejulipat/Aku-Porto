@@ -9,15 +9,6 @@ const BAR_COUNT = 7;
 const REST_LEVELS = [0.38, 0.56, 0.72, 0.5, 0.68, 0.44, 0.34];
 const BAND_EDGES_HZ = [60, 140, 290, 600, 1250, 2600, 5200, 10000];
 
-const UNLOCK_EVENTS = [
-  "pointerdown",
-  "pointerup",
-  "mousedown",
-  "touchend",
-  "keydown",
-  "click",
-];
-
 // Keyed by HTMLAudioElement so Strict Mode remounts reuse the bound source/context safely.
 const audioGraphCache = new WeakMap();
 
@@ -89,35 +80,6 @@ function getOrCreateAudioGraph(audioEl, targetVolume) {
   return wireAudioGraph(audioEl, ctx, targetVolume);
 }
 
-async function tryCreateRunningGraph(audioEl, targetVolume) {
-  const cached = audioGraphCache.get(audioEl);
-  if (cached) {
-    if (cached.ctx.state === "running") {
-      audioEl.volume = 1;
-      return cached;
-    }
-    return null;
-  }
-
-  const AudioCtx = window.AudioContext || window.webkitAudioContext;
-  if (!AudioCtx) return null;
-
-  const ctx = new AudioCtx();
-  if (ctx.state !== "running") {
-    await Promise.race([
-      ctx.resume().catch(() => {}),
-      new Promise((resolve) => window.setTimeout(resolve, 60)),
-    ]);
-  }
-
-  if (ctx.state !== "running") {
-    ctx.close().catch(() => {});
-    return null;
-  }
-
-  return wireAudioGraph(audioEl, ctx, targetVolume);
-}
-
 function computeFallbackBeatTarget(barIndex, nowMs) {
   // ~94 BPM boom-bap groove fallback when browser starts playback muted before first gesture
   const t = nowMs / 1000;
@@ -151,16 +113,12 @@ export function NavbarAudioVisualizer({ isCompact = false }) {
   const safeAudioSrc = sanitizeAudioSrc(music?.src);
   const targetVolume = resolveTargetVolume(music);
   const [isPlaying, setIsPlaying] = useState(false);
-  const [isAutoplayMuted, setIsAutoplayMuted] = useState(false);
   const prefersReducedMotion = useReducedMotion();
 
   const audioRef = useRef(null);
-  const buttonRef = useRef(null);
   const barRefs = useRef([]);
   const currentLevelsRef = useRef([...REST_LEVELS]);
   const pauseTimeoutRef = useRef(0);
-  const userPausedRef = useRef(false);
-  const isAutoplayMutedRef = useRef(false);
   const playbackEpochRef = useRef(0);
 
   useEffect(() => {
@@ -297,197 +255,6 @@ export function NavbarAudioVisualizer({ isCompact = false }) {
   }, [isPlaying, prefersReducedMotion]);
 
   useEffect(() => {
-    if (!music?.enabled || !safeAudioSrc) return;
-
-    let cancelled = false;
-    let unlocking = false;
-    let listenersAttached = false;
-
-    const removeUnlockListeners = () => {
-      if (!listenersAttached) return;
-      listenersAttached = false;
-      for (const evt of UNLOCK_EVENTS) {
-        window.removeEventListener(evt, handleFirstGesture, { capture: true });
-      }
-    };
-
-    const handleFirstGesture = async (event) => {
-      if (cancelled || unlocking || userPausedRef.current) return;
-      if (
-        buttonRef.current &&
-        event.target instanceof Node &&
-        buttonRef.current.contains(event.target)
-      ) {
-        return;
-      }
-
-      // Skip events that the browser has not granted user activation to yet (e.g. touch pointerdown).
-      if (
-        typeof navigator !== "undefined" &&
-        navigator.userActivation &&
-        !navigator.userActivation.isActive
-      ) {
-        return;
-      }
-
-      unlocking = true;
-      const epoch = (playbackEpochRef.current += 1);
-      try {
-        const audio = audioRef.current;
-        if (!audio) return;
-
-        audio.muted = false;
-        const graph = getOrCreateAudioGraph(audio, targetVolume);
-        audio.volume = graph ? 1 : targetVolume;
-        const resumePromise =
-          graph && graph.ctx.state === "suspended"
-            ? Promise.race([
-                graph.ctx.resume(),
-                new Promise((_, reject) =>
-                  window.setTimeout(() => reject(new Error("timeout")), 200)
-                ),
-              ])
-            : Promise.resolve();
-
-        if (graph) {
-          const now = graph.ctx.currentTime;
-          graph.gain.gain.cancelScheduledValues(now);
-          graph.gain.gain.setValueAtTime(
-            Math.min(0.02, targetVolume * 0.15),
-            now
-          );
-          graph.gain.gain.linearRampToValueAtTime(targetVolume, now + 0.22);
-        }
-
-        const playPromise = audio.paused ? audio.play() : Promise.resolve();
-        await Promise.all([resumePromise, playPromise]);
-
-        if (
-          cancelled ||
-          userPausedRef.current ||
-          epoch !== playbackEpochRef.current
-        ) {
-          if (userPausedRef.current) {
-            audio.pause();
-          }
-          return;
-        }
-
-        if (graph && graph.ctx.state !== "running") {
-          return;
-        }
-
-        isAutoplayMutedRef.current = false;
-        setIsAutoplayMuted(false);
-        setIsPlaying(true);
-        removeUnlockListeners();
-      } catch {
-        // Keep listeners active for the next valid user activation event.
-      } finally {
-        unlocking = false;
-      }
-    };
-
-    const attachUnlockListeners = () => {
-      if (listenersAttached || cancelled || userPausedRef.current) return;
-      listenersAttached = true;
-      for (const evt of UNLOCK_EVENTS) {
-        window.addEventListener(evt, handleFirstGesture, {
-          capture: true,
-          passive: true,
-        });
-      }
-    };
-
-    const attemptAutoplay = async () => {
-      const audio = audioRef.current;
-      if (!audio || userPausedRef.current) return;
-
-      const epoch = (playbackEpochRef.current += 1);
-
-      // 1. Try full unmuted autoplay first (succeeds when browser MEI or site sound setting allows it).
-      try {
-        audio.muted = false;
-        audio.volume = targetVolume;
-        await audio.play();
-
-        if (
-          cancelled ||
-          userPausedRef.current ||
-          epoch !== playbackEpochRef.current
-        ) {
-          if (userPausedRef.current) {
-            audio.pause();
-          }
-          return;
-        }
-
-        isAutoplayMutedRef.current = false;
-        setIsAutoplayMuted(false);
-        setIsPlaying(true);
-
-        const graph = await tryCreateRunningGraph(audio, targetVolume);
-        if (
-          !graph &&
-          !cancelled &&
-          !userPausedRef.current &&
-          epoch === playbackEpochRef.current
-        ) {
-          attachUnlockListeners();
-        }
-        return;
-      } catch {
-        // Browser blocked unmuted autoplay on fresh load — fall through to instant muted autoplay.
-      }
-
-      if (
-        cancelled ||
-        userPausedRef.current ||
-        epoch !== playbackEpochRef.current
-      ) {
-        return;
-      }
-
-      // 2. Start muted autoplay immediately so the visualizer is active ON load, and auto-unmute on first gesture.
-      try {
-        audio.muted = true;
-        await audio.play();
-
-        if (
-          cancelled ||
-          userPausedRef.current ||
-          epoch !== playbackEpochRef.current
-        ) {
-          if (userPausedRef.current) {
-            audio.pause();
-          }
-          return;
-        }
-
-        isAutoplayMutedRef.current = true;
-        setIsAutoplayMuted(true);
-        setIsPlaying(true);
-        attachUnlockListeners();
-      } catch {
-        // Even muted autoplay was prevented (e.g., strict OS Low Power Mode) — unlock on first gesture.
-        audio.muted = false;
-        isAutoplayMutedRef.current = false;
-        setIsAutoplayMuted(false);
-        if (!cancelled && !userPausedRef.current) {
-          attachUnlockListeners();
-        }
-      }
-    };
-
-    attemptAutoplay();
-
-    return () => {
-      cancelled = true;
-      removeUnlockListeners();
-    };
-  }, [music?.enabled, safeAudioSrc, targetVolume]);
-
-  useEffect(() => {
     const audio = audioRef.current;
     return () => {
       if (pauseTimeoutRef.current) {
@@ -516,11 +283,7 @@ export function NavbarAudioVisualizer({ isCompact = false }) {
       pauseTimeoutRef.current = 0;
     }
 
-    // If visualizer is auto-playing in browser-muted state, clicking unmutes it instead of turning it off.
-    if (!isPlaying || isAutoplayMutedRef.current) {
-      userPausedRef.current = false;
-      isAutoplayMutedRef.current = false;
-      setIsAutoplayMuted(false);
+    if (!isPlaying) {
       const epoch = (playbackEpochRef.current += 1);
 
       try {
@@ -545,8 +308,10 @@ export function NavbarAudioVisualizer({ isCompact = false }) {
         const playPromise = audio.paused ? audio.play() : Promise.resolve();
         await Promise.all([resumePromise, playPromise]);
 
-        if (epoch === playbackEpochRef.current && !userPausedRef.current) {
+        if (epoch === playbackEpochRef.current) {
           setIsPlaying(true);
+        } else {
+          audio.pause();
         }
       } catch {
         if (epoch === playbackEpochRef.current) {
@@ -554,9 +319,6 @@ export function NavbarAudioVisualizer({ isCompact = false }) {
         }
       }
     } else {
-      userPausedRef.current = true;
-      isAutoplayMutedRef.current = false;
-      setIsAutoplayMuted(false);
       playbackEpochRef.current += 1;
       setIsPlaying(false);
 
@@ -580,30 +342,24 @@ export function NavbarAudioVisualizer({ isCompact = false }) {
     }
   };
 
-  const label = !isPlaying
-    ? `Play ${music.title} by ${music.artist}`
-    : isAutoplayMuted
-      ? `Unmute ${music.title} by ${music.artist}`
-      : `Pause ${music.title} by ${music.artist}`;
+  const label = isPlaying
+    ? `Pause ${music.title} by ${music.artist}`
+    : `Play ${music.title} by ${music.artist}`;
 
-  const tooltip = !isPlaying
-    ? `Play: ${music.title} — ${music.artist}`
-    : isAutoplayMuted
-      ? `Click anywhere to enable sound: ${music.title} — ${music.artist}`
-      : `Pause: ${music.title} — ${music.artist}`;
+  const tooltip = isPlaying
+    ? `Pause: ${music.title} — ${music.artist}`
+    : `Play: ${music.title} — ${music.artist}`;
 
   return (
     <>
       <audio
         ref={audioRef}
         src={safeAudioSrc}
-        autoPlay
-        preload="auto"
+        preload="none"
         loop
         onError={() => setIsPlaying(false)}
       />
       <button
-        ref={buttonRef}
         type="button"
         onClick={handleToggle}
         aria-pressed={isPlaying}
